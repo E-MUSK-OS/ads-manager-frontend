@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
               <SlidersHorizontal className="size-4" />
             </div>
             <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Ads<span className="text-indigo-600">Manager</span>
+              Netu<span className="text-indigo-600">ads</span>
             </span>
           </Link>
 
@@ -207,7 +207,7 @@ export default function PrivacyPolicyPage() {
             className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-4"
           >
             <ArrowLeft className="size-3.5" />
-            <span>Back to AdsManager</span>
+            <span>Back to Netuads</span>
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -220,7 +220,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy
               </h1>
               <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                Learn how AdsManager collects, protects, and governs your Amazon Advertising data with
+                Learn how Netuads collects, protects, and governs your Amazon Advertising data with
                 bank-grade encryption, complete seller isolation, and zero third-party data monetization.
               </p>
             </div>
@@ -345,13 +345,13 @@ export default function PrivacyPolicyPage() {
                   1. Introduction &amp; Scope
                 </h2>
                 <p>
-                  This Privacy Policy outlines how AdsManager (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or
+                  This Privacy Policy outlines how Netuads (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or
                   &ldquo;our&rdquo;) collects, processes, stores, and safeguards personal data and
                   advertising account metrics when you access our web application, analytics dashboards,
                   automated bidding tools, and customer support channels.
                 </p>
                 <p>
-                  AdsManager is an independent third-party software provider that integrates with the official
+                  Netuads is an independent third-party software provider that integrates with the official
                   Amazon Advertising API to deliver campaign visualization, automated placement rules, budget
                   guardrails, and search term optimization. We operate strictly as a data processor for
                   authorized Amazon advertisers.
@@ -391,7 +391,7 @@ export default function PrivacyPolicyPage() {
                       b. Amazon Advertising Account &amp; Performance Data
                     </h4>
                     <p className="text-xs text-slate-600 mt-1">
-                      When you authorize AdsManager via Login with Amazon (LWA), we retrieve your advertising
+                      When you authorize Netuads via Login with Amazon (LWA), we retrieve your advertising
                       profiles, campaign identifiers, ad groups, targeting parameters, placement multipliers,
                       historical spend, attributed sales, clicks, impressions, conversion counts, ACoS, and ROAS.
                     </p>
@@ -433,7 +433,7 @@ export default function PrivacyPolicyPage() {
                   3. Amazon Advertising API Data Protection
                 </h2>
                 <p>
-                  AdsManager strictly adheres to Amazon&apos;s Data Protection Policy, Amazon Advertising API
+                  Netuads strictly adheres to Amazon&apos;s Data Protection Policy, Amazon Advertising API
                   Developer License Agreement, and Acceptable Use Policy:
                 </p>
 
@@ -508,7 +508,7 @@ export default function PrivacyPolicyPage() {
                   5. AI Processing &amp; Large Language Models
                 </h2>
                 <p>
-                  AdsManager utilizes enterprise AI language model APIs to provide natural language campaign
+                  Netuads utilizes enterprise AI language model APIs to provide natural language campaign
                   summaries and optimization suggestions. When generating recommendations:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
@@ -582,7 +582,7 @@ export default function PrivacyPolicyPage() {
                   7. Data Retention &amp; Deletion Policy
                 </h2>
                 <p>
-                  We retain advertising performance data only for as long as your AdsManager account remains active
+                  We retain advertising performance data only for as long as your Netuads account remains active
                   and authorized:
                 </p>
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 text-xs">
@@ -675,7 +675,7 @@ export default function PrivacyPolicyPage() {
                   <li><strong>Right to Correction:</strong> Rectify inaccurate or incomplete account details.</li>
                   <li><strong>Right to Erasure:</strong> Request permanent deletion of all stored account information.</li>
                   <li><strong>Right to Restrict Processing:</strong> Pause automated data evaluation and rules.</li>
-                  <li><strong>Revoke API Access:</strong> You can revoke AdsManager&apos;s API authorization directly at any time from your Amazon Advertising Console under &ldquo;Manage App Permissions&rdquo;.</li>
+                  <li><strong>Revoke API Access:</strong> You can revoke Netuads&apos;s API authorization directly at any time from your Amazon Advertising Console under &ldquo;Manage App Permissions&rdquo;.</li>
                 </ul>
               </section>
 
@@ -707,7 +707,7 @@ export default function PrivacyPolicyPage() {
                   </div>
                   <div>
                     <span className="text-slate-500">Platform:</span>{' '}
-                    <span className="text-slate-800">AdsManager Software Platform</span>
+                    <span className="text-slate-800">Netuads Software Platform</span>
                   </div>
                   <div className="text-[11px] text-slate-500 font-sans pt-1">
                     Response time: We acknowledge and review all data requests within 48 business hours.
@@ -731,7 +731,7 @@ export default function PrivacyPolicyPage() {
                 <div className="size-6 rounded bg-indigo-600 flex items-center justify-center text-white">
                   <SlidersHorizontal className="size-3.5" />
                 </div>
-                <span>AdsManager</span>
+                <span>Netuads</span>
               </div>
               <p className="text-slate-500 leading-relaxed text-xs">
                 Intelligent Amazon PPC automation platform. Setting the standard for high-precision
@@ -794,16 +794,16 @@ export default function PrivacyPolicyPage() {
           {/* Prominent Legal Disclaimer */}
           <div className="pt-8 border-t border-slate-200 flex flex-col gap-3 text-slate-400 text-[11px] leading-relaxed">
             <p>
-              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> AdsManager is an
+              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> Netuads is an
               independent analytics, reporting, and campaign optimization software platform developed
-              for Amazon advertisers and e-commerce sellers. AdsManager is not affiliated with,
+              for Amazon advertisers and e-commerce sellers. Netuads is not affiliated with,
               associated with, authorized by, endorsed by, or in any way officially connected with
               Amazon.com, Inc. or any of its subsidiaries or affiliates. Amazon, Amazon Advertising,
               Sponsored Products, Sponsored Brands, Sponsored Display, and all related names, marks,
               emblems, and images are registered trademarks of Amazon.com, Inc. or its affiliates.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 text-slate-400 font-mono text-[10px]">
-              <span>&copy; {new Date().getFullYear()} AdsManager Platform. All rights reserved.</span>
+              <span>&copy; {new Date().getFullYear()} Netuads Platform. All rights reserved.</span>
               <span>Enterprise-Grade Privacy &amp; Data Isolation</span>
             </div>
           </div>

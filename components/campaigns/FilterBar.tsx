@@ -18,7 +18,7 @@ interface SavedFilterItem {
   filters: FilterState;
 }
 
-const STORAGE_KEY = 'ads_manager_saved_filters';
+const STORAGE_KEY = 'netuads_saved_filters';
 
 export function FilterBar({ filters, onChange }: FilterBarProps) {
   const [activePopover, setActivePopover] = useState<string | null>(null);

@@ -116,7 +116,7 @@ export function CampaignTable({
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('ads_manager_visible_columns');
+      const stored = localStorage.getItem('netuads_visible_columns');
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {

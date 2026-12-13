@@ -58,7 +58,7 @@ export default function TermsOfServicePage() {
               <SlidersHorizontal className="size-4" />
             </div>
             <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Ads<span className="text-indigo-600">Manager</span>
+              Netu<span className="text-indigo-600">ads</span>
             </span>
           </Link>
 
@@ -207,7 +207,7 @@ export default function TermsOfServicePage() {
             className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-4"
           >
             <ArrowLeft className="size-3.5" />
-            <span>Back to AdsManager</span>
+            <span>Back to Netuads</span>
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -220,7 +220,7 @@ export default function TermsOfServicePage() {
                 Terms of Service
               </h1>
               <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                Review the terms and conditions governing your use of AdsManager, our automated Amazon
+                Review the terms and conditions governing your use of Netuads, our automated Amazon
                 advertising tools, billing policies, and API integration responsibilities.
               </p>
             </div>
@@ -346,9 +346,9 @@ export default function TermsOfServicePage() {
                 </h2>
                 <p>
                   These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding contract between you
-                  (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) and AdsManager
+                  (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) and Netuads
                   (&ldquo;Platform&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), governing your
-                  access to and utilization of the AdsManager web application, automation engines, analytics
+                  access to and utilization of the Netuads web application, automation engines, analytics
                   dashboards, and related APIs.
                 </p>
                 <p>
@@ -375,7 +375,7 @@ export default function TermsOfServicePage() {
                   2. Platform Capabilities &amp; Tools
                 </h2>
                 <p>
-                  AdsManager provides software-as-a-service (SaaS) tools designed for Amazon sellers, vendors, and
+                  Netuads provides software-as-a-service (SaaS) tools designed for Amazon sellers, vendors, and
                   authorized agencies, including:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
@@ -440,7 +440,7 @@ export default function TermsOfServicePage() {
                       b. Programmatic API Execution Grant
                     </h4>
                     <p className="text-xs text-slate-600 mt-1">
-                      You grant AdsManager revocable permission to communicate with the Amazon Advertising API on your
+                      You grant Netuads revocable permission to communicate with the Amazon Advertising API on your
                       behalf to read advertising performance metrics and programmatically execute bid updates, budget
                       adjustments, keyword additions, and negative search term placements in accordance with your manual
                       inputs or enabled automated rules.
@@ -452,8 +452,8 @@ export default function TermsOfServicePage() {
                       c. Revocation of Authorization
                     </h4>
                     <p className="text-xs text-slate-600 mt-1">
-                      You may revoke AdsManager’s authorization at any moment either through the account settings
-                      inside AdsManager or directly within your Amazon Advertising Console under &ldquo;Manage App
+                      You may revoke Netuads’s authorization at any moment either through the account settings
+                      inside Netuads or directly within your Amazon Advertising Console under &ldquo;Manage App
                       Permissions&rdquo;.
                     </p>
                   </div>
@@ -480,8 +480,8 @@ export default function TermsOfServicePage() {
                     <span>Not An Official Amazon Partner</span>
                   </div>
                   <p className="text-xs text-amber-900 leading-relaxed">
-                    AdsManager is an independent third-party software application developed for Amazon sellers and
-                    brands. <strong>AdsManager is not affiliated with, endorsed by, sponsored by, or an official
+                    Netuads is an independent third-party software application developed for Amazon sellers and
+                    brands. <strong>Netuads is not affiliated with, endorsed by, sponsored by, or an official
                     partner of Amazon.com, Inc. or any of its subsidiaries or affiliates.</strong>
                   </p>
                   <p className="text-xs text-amber-900 leading-relaxed">
@@ -506,7 +506,7 @@ export default function TermsOfServicePage() {
                   5. Subscriptions, Fees &amp; Billing
                 </h2>
                 <p>
-                  AdsManager operates on a recurring software subscription model:
+                  Netuads operates on a recurring software subscription model:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
                   <li>
@@ -538,7 +538,7 @@ export default function TermsOfServicePage() {
                 <h2 className="text-xl font-bold text-slate-900 tracking-tight">
                   6. Acceptable Use Policy
                 </h2>
-                <p>You agree not to misuse the AdsManager platform. Specifically, you must not:</p>
+                <p>You agree not to misuse the Netuads platform. Specifically, you must not:</p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
                   <li>
                     Use the platform to execute automated bidding strategies that violate Amazon Advertising Terms or
@@ -570,7 +570,7 @@ export default function TermsOfServicePage() {
                   7. Advertising Performance &amp; Marketplace Risks
                 </h2>
                 <p>
-                  While AdsManager provides analytical insights, rule-based automations, and recommendations designed
+                  While Netuads provides analytical insights, rule-based automations, and recommendations designed
                   to enhance campaign efficiency, advertising performance is inherently dependent upon marketplace
                   dynamics:
                 </p>
@@ -606,14 +606,14 @@ export default function TermsOfServicePage() {
                   8. Limitation of Liability
                 </h2>
                 <p>
-                  To the maximum extent permitted by applicable law, in no event shall AdsManager, its founders,
+                  To the maximum extent permitted by applicable law, in no event shall Netuads, its founders,
                   officers, directors, employees, or contractors be liable for any indirect, incidental, special,
                   consequential, exemplary, or punitive damages, including loss of profits, advertising spend
                   discrepancies, Amazon account suspension, loss of business goodwill, or operational interruptions.
                 </p>
                 <p>
                   Our total cumulative liability arising out of or related to these Terms or the Platform shall be
-                  strictly limited to the aggregate subscription fees paid by you to AdsManager during the three (3)
+                  strictly limited to the aggregate subscription fees paid by you to Netuads during the three (3)
                   months immediately preceding the event giving rise to liability.
                 </p>
               </section>
@@ -631,8 +631,8 @@ export default function TermsOfServicePage() {
                   9. Intellectual Property &amp; User Data Ownership
                 </h2>
                 <p>
-                  <strong>Platform Ownership:</strong> AdsManager and its software code, UI designs, rule execution
-                  architecture, documentation, and trademarks remain the exclusive intellectual property of AdsManager.
+                  <strong>Platform Ownership:</strong> Netuads and its software code, UI designs, rule execution
+                  architecture, documentation, and trademarks remain the exclusive intellectual property of Netuads.
                 </p>
                 <p>
                   <strong>Customer Data Ownership:</strong> You retain all ownership, rights, and title to your Amazon
@@ -713,18 +713,18 @@ export default function TermsOfServicePage() {
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col gap-2 text-xs font-mono">
                   <div>
                     <span className="text-slate-500">Legal Department:</span>{' '}
-                    <span className="text-indigo-600 font-bold">legal@adsmanager.com</span>
+                    <span className="text-indigo-600 font-bold">legal@netuads.com</span>
                   </div>
                   <div>
                     <span className="text-slate-500">Billing Support:</span>{' '}
-                    <span className="text-slate-800">billing@adsmanager.com</span>
+                    <span className="text-slate-800">billing@netuads.com</span>
                   </div>
                   <div>
                     <span className="text-slate-500">Service:</span>{' '}
-                    <span className="text-slate-800">AdsManager Software Platform</span>
+                    <span className="text-slate-800">Netuads Software Platform</span>
                   </div>
                   <div className="text-[11px] text-slate-500 font-sans pt-1">
-                    Formal legal notices must be delivered via email to legal@adsmanager.com.
+                    Formal legal notices must be delivered via email to legal@netuads.com.
                   </div>
                 </div>
               </section>
@@ -745,7 +745,7 @@ export default function TermsOfServicePage() {
                 <div className="size-6 rounded bg-indigo-600 flex items-center justify-center text-white">
                   <SlidersHorizontal className="size-3.5" />
                 </div>
-                <span>AdsManager</span>
+                <span>Netuads</span>
               </div>
               <p className="text-slate-500 leading-relaxed text-xs">
                 Intelligent Amazon PPC automation platform. Setting the standard for high-precision
@@ -808,16 +808,16 @@ export default function TermsOfServicePage() {
           {/* Prominent Legal Disclaimer */}
           <div className="pt-8 border-t border-slate-200 flex flex-col gap-3 text-slate-400 text-[11px] leading-relaxed">
             <p>
-              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> AdsManager is an
+              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> Netuads is an
               independent analytics, reporting, and campaign optimization software platform developed
-              for Amazon advertisers and e-commerce sellers. AdsManager is not affiliated with,
+              for Amazon advertisers and e-commerce sellers. Netuads is not affiliated with,
               associated with, authorized by, endorsed by, or in any way officially connected with
               Amazon.com, Inc. or any of its subsidiaries or affiliates. Amazon, Amazon Advertising,
               Sponsored Products, Sponsored Brands, Sponsored Display, and all related names, marks,
               emblems, and images are registered trademarks of Amazon.com, Inc. or its affiliates.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 text-slate-400 font-mono text-[10px]">
-              <span>&copy; {new Date().getFullYear()} AdsManager Platform. All rights reserved.</span>
+              <span>&copy; {new Date().getFullYear()} Netuads Platform. All rights reserved.</span>
               <span>Transparent &amp; Fair Commercial Terms</span>
             </div>
           </div>

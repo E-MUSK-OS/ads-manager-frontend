@@ -57,12 +57,12 @@ export default function TermsOfService({
               These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally
               binding agreement between you (&ldquo;User&rdquo;,
               &ldquo;Customer&rdquo;, or &ldquo;you&rdquo;) and YOUR-COMPANY-NAME
-              (&ldquo;AdsManager&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
-              &ldquo;our&rdquo;), governing access to the AdsManager platform
+              (&ldquo;Netuads&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
+              &ldquo;our&rdquo;), governing access to the Netuads platform
               hosted at YOUR-DOMAIN.
             </p>
             <p className="mt-2">
-              AdsManager provides software-as-a-service (SaaS) tools for Amazon
+              Netuads provides software-as-a-service (SaaS) tools for Amazon
               sellers and brand owners, including advertising campaign performance
               analytics, automated bid management, placement metric breakdowns,
               AI-assisted recommendations, and rule-based optimizations.
@@ -74,7 +74,7 @@ export default function TermsOfService({
               2. Account Registration &amp; Security
             </h3>
             <p>
-              To utilize AdsManager, you must register an account with a valid
+              To utilize Netuads, you must register an account with a valid
               email address and maintain the confidentiality of your login
               credentials. You are responsible for all activities and automated
               actions occurring under your account. You agree to notify us
@@ -101,7 +101,7 @@ export default function TermsOfService({
                 Policies, and Amazon Brand Guidelines.
               </li>
               <li>
-                You grant AdsManager permission to programmatically access your
+                You grant Netuads permission to programmatically access your
                 advertising metrics and execute campaign creations, bid changes,
                 budget adjustments, and keyword additions on your behalf as
                 directed by your manual commands or configured automation rules.
@@ -114,7 +114,7 @@ export default function TermsOfService({
               4. Subscriptions, Fees &amp; Billing
             </h3>
             <p>
-              AdsManager is provided on a subscription basis billed monthly or
+              Netuads is provided on a subscription basis billed monthly or
               annually via Stripe. Subscription fees are payable in advance and are
               non-refundable except where required by law. You may cancel your
               subscription at any time through the Billing settings; cancellation
@@ -127,7 +127,7 @@ export default function TermsOfService({
               5. Disclaimer of Outcomes &amp; Advertising Risk
             </h3>
             <p>
-              While AdsManager provides analytical insights, rule-based
+              While Netuads provides analytical insights, rule-based
               automations, and AI recommendations designed to enhance
               advertising efficiency, advertising performance depends on
               marketplace dynamics, competitor bidding, inventory availability,

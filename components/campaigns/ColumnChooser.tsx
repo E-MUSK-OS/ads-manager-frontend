@@ -61,7 +61,7 @@ export const DEFAULT_VISIBLE_COLUMNS: ColumnKey[] = [
   'roas',
 ];
 
-const STORAGE_KEY = 'ads_manager_visible_columns';
+const STORAGE_KEY = 'netuads_visible_columns';
 
 interface ColumnChooserProps {
   visibleColumns: ColumnKey[];

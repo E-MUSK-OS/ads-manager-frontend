@@ -112,7 +112,7 @@ export function BidThresholdModal({
 
       showToast({
         title: 'Bid thresholds saved',
-        message: 'Saved in AdsManager. Not applied to Amazon.',
+        message: 'Saved in Netuads. Not applied to Amazon.',
         type: 'success',
       });
 
@@ -138,7 +138,7 @@ export function BidThresholdModal({
         setHasSavedThreshold(false);
         showToast({
           title: 'Thresholds cleared',
-          message: 'Saved in AdsManager. Not applied to Amazon.',
+          message: 'Saved in Netuads. Not applied to Amazon.',
           type: 'info',
         });
         if (onSuccess) onSuccess();
@@ -189,7 +189,7 @@ export function BidThresholdModal({
         <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-md text-xs text-amber-900 flex items-start gap-2.5">
           <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="text-[11px] leading-relaxed">
-            <span className="font-semibold">Saved in AdsManager. Not applied to Amazon.</span>
+            <span className="font-semibold">Saved in Netuads. Not applied to Amazon.</span>
             <p className="text-amber-700 mt-0.5">
               These threshold guardrails are stored locally for monitoring and reporting. They will not automatically adjust your live Amazon bids.
             </p>

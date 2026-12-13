@@ -88,7 +88,7 @@ export default function LoginPage() {
             <SlidersHorizontal className="size-4" />
           </div>
           <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-            Ads<span className="text-indigo-600">Manager</span>
+            Netu<span className="text-indigo-600">ads</span>
           </span>
         </Link>
       </header>
@@ -167,7 +167,7 @@ export default function LoginPage() {
               Welcome back
             </h1>
             <p className="text-sm text-slate-500 mt-1">
-              Sign in to your AdsManager account to access your command center.
+              Sign in to your Netuads account to access your command center.
             </p>
           </div>
 

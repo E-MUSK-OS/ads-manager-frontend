@@ -87,7 +87,7 @@ export default function AboutUsPage() {
       year: 'Today & Beyond',
       title: 'A Unified Platform for High-Growth Sellers',
       description:
-        'Today, AdsManager serves high-volume Amazon sellers and brand aggregators worldwide, managing algorithmic campaigns with zero black-box surprises and 100% human-in-the-loop control.',
+        'Today, Netuads serves high-volume Amazon sellers and brand aggregators worldwide, managing algorithmic campaigns with zero black-box surprises and 100% human-in-the-loop control.',
     },
   ];
 
@@ -104,7 +104,7 @@ export default function AboutUsPage() {
               <SlidersHorizontal className="size-4" />
             </div>
             <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Ads<span className="text-indigo-600">Manager</span>
+              Netu<span className="text-indigo-600">ads</span>
             </span>
           </Link>
 
@@ -249,12 +249,12 @@ export default function AboutUsPage() {
           {/* Category Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-mono font-medium mb-4 shadow-2xs">
             <span className="size-1.5 rounded-full bg-indigo-600" />
-            <span className="uppercase tracking-wider">About AdsManager</span>
+            <span className="uppercase tracking-wider">About Netuads</span>
           </div>
 
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">
-            We&apos;re <span className="text-indigo-600">AdsManager</span>
+            We&apos;re <span className="text-indigo-600">Netuads</span>
           </h1>
 
           {/* Subtitle */}
@@ -343,7 +343,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* =========================================================================
-          4. WHY WE BUILT ADSMANAGER (OUR STORY)
+          4. WHY WE BUILT NETUADS (OUR STORY)
           ========================================================================= */}
       <section className="py-16 bg-white border-t border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -352,7 +352,7 @@ export default function AboutUsPage() {
               Our Story
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Why We Built AdsManager
+              Why We Built Netuads
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               We were Amazon sellers and operators long before we were software engineers. We felt the pain firsthand.
@@ -442,7 +442,7 @@ export default function AboutUsPage() {
             Ready to Scale Your Amazon Revenue?
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Join hundreds of forward-thinking Amazon brand owners using AdsManager to automate advertising
+            Join hundreds of forward-thinking Amazon brand owners using Netuads to automate advertising
             and scale profitably.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -486,7 +486,7 @@ export default function AboutUsPage() {
                 <div className="size-6 rounded bg-indigo-600 flex items-center justify-center text-white">
                   <SlidersHorizontal className="size-3.5" />
                 </div>
-                <span>AdsManager</span>
+                <span>Netuads</span>
               </div>
               <p className="text-slate-500 leading-relaxed text-xs">
                 Intelligent Amazon PPC automation platform. Setting the standard for high-precision
@@ -549,16 +549,16 @@ export default function AboutUsPage() {
           {/* Prominent Legal Disclaimer */}
           <div className="pt-8 border-t border-slate-200 flex flex-col gap-3 text-slate-400 text-[11px] leading-relaxed">
             <p>
-              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> AdsManager is an
+              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> Netuads is an
               independent analytics, reporting, and campaign optimization software platform developed
-              for Amazon advertisers and e-commerce sellers. AdsManager is not affiliated with,
+              for Amazon advertisers and e-commerce sellers. Netuads is not affiliated with,
               associated with, authorized by, endorsed by, or in any way officially connected with
               Amazon.com, Inc. or any of its subsidiaries or affiliates. Amazon, Amazon Advertising,
               Sponsored Products, Sponsored Brands, Sponsored Display, and all related names, marks,
               emblems, and images are registered trademarks of Amazon.com, Inc. or its affiliates.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 text-slate-400 font-mono text-[10px]">
-              <span>&copy; {new Date().getFullYear()} AdsManager Platform. All rights reserved.</span>
+              <span>&copy; {new Date().getFullYear()} Netuads Platform. All rights reserved.</span>
               <span>Empowering Amazon Sellers Worldwide</span>
             </div>
           </div>

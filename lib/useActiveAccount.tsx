@@ -38,7 +38,7 @@ interface ActiveAccountContextValue {
 
 const ActiveAccountContext = createContext<ActiveAccountContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'ads_manager_active_account_id';
+const STORAGE_KEY = 'netuads_active_account_id';
 
 export function ActiveAccountProvider({ children }: { children: React.ReactNode }) {
   const [accounts, setAccounts] = useState<AdsAccount[]>([]);

@@ -115,7 +115,7 @@ export default function SignupPage() {
               <SlidersHorizontal className="size-4" />
             </div>
             <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Ads<span className="text-indigo-600">Manager</span>
+              Netu<span className="text-indigo-600">ads</span>
             </span>
           </Link>
         </header>

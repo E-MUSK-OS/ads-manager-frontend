@@ -153,7 +153,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <SlidersHorizontal className="size-3.5" />
             </div>
             <span className="font-mono font-bold tracking-tight text-lg text-slate-900 group-hover:text-primary transition-colors">
-              Ads<span className="text-primary">Manager</span>
+              Netu<span className="text-primary">ads</span>
             </span>
           </Link>
           <button

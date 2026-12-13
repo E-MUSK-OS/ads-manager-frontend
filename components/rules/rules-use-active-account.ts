@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { rulesApiClient } from './rules-api-client';
 
-const STORAGE_KEY = 'ads_manager_active_account_id';
+const STORAGE_KEY = 'netuads_active_account_id';
 
 export interface RulesAdsAccount {
   id: number;

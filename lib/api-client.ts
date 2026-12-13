@@ -16,7 +16,7 @@ import type {
   CampaignDraft,
 } from './types/campaign';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 
 export type FieldError = { field: string; message: string };
 

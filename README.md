@@ -1,4 +1,4 @@
-# Ads Manager - Frontend
+# Netuads - Frontend
 
 Next.js 16 (App Router) and Tailwind CSS frontend for the AI-Powered Amazon Ads Management Platform.
 

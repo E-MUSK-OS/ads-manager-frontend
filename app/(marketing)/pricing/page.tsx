@@ -37,7 +37,7 @@ export default function PricingPage() {
               <SlidersHorizontal className="size-4" />
             </div>
             <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Ads<span className="text-indigo-600">Manager</span>
+              Netu<span className="text-indigo-600">ads</span>
             </span>
           </Link>
 
@@ -384,7 +384,7 @@ export default function PricingPage() {
                 <div className="size-6 rounded bg-indigo-600 flex items-center justify-center text-white">
                   <SlidersHorizontal className="size-3.5" />
                 </div>
-                <span>AdsManager</span>
+                <span>Netuads</span>
               </div>
               <p className="text-slate-500 leading-relaxed text-xs">
                 Intelligent Amazon PPC automation platform. Setting the standard for high-precision
@@ -447,16 +447,16 @@ export default function PricingPage() {
           {/* Prominent Legal Disclaimer */}
           <div className="pt-8 border-t border-slate-200 flex flex-col gap-3 text-slate-400 text-[11px] leading-relaxed">
             <p>
-              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> AdsManager is an
+              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> Netuads is an
               independent analytics, reporting, and campaign optimization software platform developed
-              for Amazon advertisers and e-commerce sellers. AdsManager is not affiliated with,
+              for Amazon advertisers and e-commerce sellers. Netuads is not affiliated with,
               associated with, authorized by, endorsed by, or in any way officially connected with
               Amazon.com, Inc. or any of its subsidiaries or affiliates. Amazon, Amazon Advertising,
               Sponsored Products, Sponsored Brands, Sponsored Display, and all related names, marks,
               emblems, and images are registered trademarks of Amazon.com, Inc. or its affiliates.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 text-slate-400 font-mono text-[10px]">
-              <span>&copy; {new Date().getFullYear()} AdsManager Platform. All rights reserved.</span>
+              <span>&copy; {new Date().getFullYear()} Netuads Platform. All rights reserved.</span>
               <span>Predictable &amp; Honest Subscriptions</span>
             </div>
           </div>

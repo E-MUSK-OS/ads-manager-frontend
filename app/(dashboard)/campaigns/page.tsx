@@ -21,7 +21,7 @@ import { CampaignTable } from '@/components/campaigns/CampaignTable';
 import { num } from '@/lib/format';
 import type { MetricKey } from '@/components/campaigns/wizard/helpers';
 
-const CHART_COLLAPSE_STORAGE_KEY = 'ads_manager_chart_collapsed';
+const CHART_COLLAPSE_STORAGE_KEY = 'netuads_chart_collapsed';
 
 function CampaignsPageContent() {
   const {

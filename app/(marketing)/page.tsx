@@ -147,8 +147,8 @@ export default function MarketingHomePage() {
   const [selectedBatchItems, setSelectedBatchItems] = useState<number[]>([1, 2, 3, 4]);
   const [batchStatus, setBatchStatus] = useState<'pending' | 'applying' | 'applied'>('pending');
 
-  // 5. Comparison View Mode (Seller Central vs AdsManager)
-  const [comparisonMode, setComparisonMode] = useState<'adsmanager' | 'sellercentral'>('adsmanager');
+  // 5. Comparison View Mode (Seller Central vs Netuads)
+  const [comparisonMode, setComparisonMode] = useState<'netuads' | 'sellercentral'>('netuads');
 
   // 6. Active Seller Profile Tab
   const [activeSellerTab, setActiveSellerTab] = useState<number>(0);
@@ -316,7 +316,7 @@ export default function MarketingHomePage() {
         eveningAvailability: '0% (Paused)',
       },
       seal: {
-        headline: 'AdsManager Autonomous Dayparting & Pacing',
+        headline: 'Netuads Autonomous Dayparting & Pacing',
         description: 'The rule engine throttles overnight bids by -50% and reserves 65% of campaign budget for high-velocity prime hours (18:00 - 23:00). If high ROAS (≥ 4.5x) is detected before 14:00, automated budget expansion unlocks extra capital without exceeding your hard ceiling.',
         ruleSnippet: 'IF hour IN [01:00-06:00] THEN bid_multiplier = -50%; IF roas >= 4.5x & spend_velocity > 80% THEN expand_budget(+₹1,000, max: ₹5,000);',
         recoveredProfit: '₹42,000 / mo',
@@ -340,7 +340,7 @@ export default function MarketingHomePage() {
         cvrImbalance: '4.1% CVR vs 24.8% CVR',
       },
       seal: {
-        headline: 'AdsManager Dynamic Placement Multiplier Engine',
+        headline: 'Netuads Dynamic Placement Multiplier Engine',
         description: 'Our engine keeps product detail pages at 0% baseline while deploying a +85% to +120% multiplier directly to Top of Search when conversion velocity exceeds 18%. Every ad dollar concentrates where buyers actually checkout.',
         ruleSnippet: 'IF placement.tos.cvr > 18% & roas >= 4.0 THEN set_multiplier(PLACEMENT_TOP, +95%, max_cpc: ₹28.00);',
         recoveredProfit: '₹58,400 / mo',
@@ -365,7 +365,7 @@ export default function MarketingHomePage() {
       },
       seal: {
         headline: 'Automated 1-Click Search Term Harvesting & Isolation',
-        description: 'As soon as a search query hits 3 conversions with ACoS under target, AdsManager mints the keyword into your dedicated Exact match ad group and simultaneously injects a Negative Exact match into the source campaign.',
+        description: 'As soon as a search query hits 3 conversions with ACoS under target, Netuads mints the keyword into your dedicated Exact match ad group and simultaneously injects a Negative Exact match into the source campaign.',
         ruleSnippet: 'IF query.orders >= 3 & query.acos < 22% THEN mint_exact(target_bid: 1.1x) AND add_negative_exact(source_campaign);',
         recoveredProfit: '₹31,000 / mo',
         roasLift: '-24% Lower Blended CPC',
@@ -389,7 +389,7 @@ export default function MarketingHomePage() {
       },
       seal: {
         headline: 'Multi-Window Baseline Smoothing & Recency Dampening',
-        description: 'AdsManager blends 7-day, 14-day, and 30-day performance medians with a 48-hour grace window. The engine never reacts to 1-day attribution noise, ensuring bids remain stable while sales catch up in Amazon’s reporting system.',
+        description: 'Netuads blends 7-day, 14-day, and 30-day performance medians with a 48-hour grace window. The engine never reacts to 1-day attribution noise, ensuring bids remain stable while sales catch up in Amazon’s reporting system.',
         ruleSnippet: 'baseline_cvr = median(trailing_7d, trailing_14d, trailing_30d); IF report_age < 48h THEN apply_smoothing_factor(0.85);',
         recoveredProfit: 'Rank Velocity Preserved',
         roasLift: 'Zero False Panic Cuts',
@@ -402,18 +402,18 @@ export default function MarketingHomePage() {
   const faqList = [
     {
       category: 'architecture',
-      question: 'How does AdsManager connect to my Amazon Ads account?',
-      answer: 'AdsManager connects using Amazon’s official Advertising API with secure OAuth authentication. You sign in directly through Amazon, granting advertising permissions only. We never request or store your Amazon Seller Central login credentials.',
+      question: 'How does Netuads connect to my Amazon Ads account?',
+      answer: 'Netuads connects using Amazon’s official Advertising API with secure OAuth authentication. You sign in directly through Amazon, granting advertising permissions only. We never request or store your Amazon Seller Central login credentials.',
     },
     {
       category: 'pricing',
       question: 'Do you charge a percentage of my ad spend?',
-      answer: 'No. Unlike legacy enterprise software or agencies that penalize your growth by taxing 2% to 4% of ad spend, AdsManager charges transparent flat pricing. You keep 100% of your ad profits.',
+      answer: 'No. Unlike legacy enterprise software or agencies that penalize your growth by taxing 2% to 4% of ad spend, Netuads charges transparent flat pricing. You keep 100% of your ad profits.',
     },
     {
       category: 'architecture',
-      question: 'Is AdsManager officially affiliated with Amazon?',
-      answer: 'No. AdsManager is an independent analytics, reporting, and campaign optimization software platform. We connect directly to the official Amazon Advertising API, but AdsManager is not affiliated with, endorsed by, or an official partner of Amazon.com, Inc. or any of its subsidiaries.',
+      question: 'Is Netuads officially affiliated with Amazon?',
+      answer: 'No. Netuads is an independent analytics, reporting, and campaign optimization software platform. We connect directly to the official Amazon Advertising API, but Netuads is not affiliated with, endorsed by, or an official partner of Amazon.com, Inc. or any of its subsidiaries.',
     },
     {
       category: 'dayparting',
@@ -423,12 +423,12 @@ export default function MarketingHomePage() {
     {
       category: 'dayparting',
       question: 'How granular is the hourly dayparting schedule?',
-      answer: 'AdsManager provides a complete 168-hour continuous matrix (24 hours a day across all 7 days of the week). You can customize every single hour independently to boost bids during peak shopping windows or throttle spend during overnight dead hours.',
+      answer: 'Netuads provides a complete 168-hour continuous matrix (24 hours a day across all 7 days of the week). You can customize every single hour independently to boost bids during peak shopping windows or throttle spend during overnight dead hours.',
     },
     {
       category: 'architecture',
       question: 'Which Amazon advertising formats are supported?',
-      answer: 'AdsManager supports Sponsored Products (SP), Sponsored Brands (SB), and Sponsored Display (SD) across all standard targeting modes including keyword targeting, product/ASIN targeting, auto-targeting, and category targeting.',
+      answer: 'Netuads supports Sponsored Products (SP), Sponsored Brands (SB), and Sponsored Display (SD) across all standard targeting modes including keyword targeting, product/ASIN targeting, auto-targeting, and category targeting.',
     },
   ];
 
@@ -447,7 +447,7 @@ export default function MarketingHomePage() {
               <SlidersHorizontal className="size-4" />
             </div>
             <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Ads<span className="text-indigo-600">Manager</span>
+              Netu<span className="text-indigo-600">ads</span>
             </span>
           </Link>
 
@@ -681,7 +681,7 @@ export default function MarketingHomePage() {
                     <div className="size-3 rounded-full bg-amber-500/80" />
                     <div className="size-3 rounded-full bg-emerald-500/80" />
                     <span className="ml-2 font-mono text-[11px] font-bold text-slate-700 tracking-wide">
-                      ADSMANAGER // RULE EXECUTION ENGINE (SIMULATION)
+                      NETUADS // RULE EXECUTION ENGINE (SIMULATION)
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-[10px] font-mono text-slate-500">
@@ -1149,7 +1149,7 @@ export default function MarketingHomePage() {
                   The 4 Silent Profit Leaks Costing Amazon Sellers 28% of Ad Spend
                 </h2>
                 <p className="text-base text-slate-600 mt-4 leading-relaxed">
-                  Click any profit leak below to see how standard Seller Central campaigns bleed cash — and how AdsManager’s automated engine seals it with mathematical certainty.
+                  Click any profit leak below to see how standard Seller Central campaigns bleed cash — and how Netuads’s automated engine seals it with mathematical certainty.
                 </p>
               </div>
             </ScrollReveal>
@@ -1284,7 +1284,7 @@ export default function MarketingHomePage() {
                     </div>
                   </div>
 
-                  {/* Right: AdsManager Autonomous Seal */}
+                  {/* Right: Netuads Autonomous Seal */}
                   <div className="p-5 rounded-xl bg-indigo-50/40 border border-indigo-200/80 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-indigo-200/80">
                       <div className="flex items-center gap-2 text-indigo-900 min-w-0">
@@ -1873,7 +1873,7 @@ export default function MarketingHomePage() {
         </section>
 
         {/* =========================================================================
-            10. NEW UNIQUE COMPONENT: THE SELLER CENTRAL NIGHTMARE VS ADSMANAGER FLOW (Scroll Revealed)
+            10. NEW UNIQUE COMPONENT: THE SELLER CENTRAL NIGHTMARE VS NETUADS FLOW (Scroll Revealed)
             ========================================================================= */}
         <section className="py-24 bg-white border-b border-slate-200">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1884,7 +1884,7 @@ export default function MarketingHomePage() {
                   <span>OPERATIONAL COMPARISON</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-                  Manual Seller Central vs. AdsManager Flow
+                  Manual Seller Central vs. Netuads Flow
                 </h2>
                 <p className="text-base text-slate-600 mt-4 leading-relaxed">
                   Toggle between the standard manual nightmare and our automated workflow to see why high-volume sellers switch.
@@ -1894,14 +1894,14 @@ export default function MarketingHomePage() {
                 <div className="mt-8 inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono font-bold">
                   <button
                     type="button"
-                    onClick={() => setComparisonMode('adsmanager')}
+                    onClick={() => setComparisonMode('netuads')}
                     className={`px-5 py-2.5 rounded-lg transition-all ${
-                      comparisonMode === 'adsmanager'
+                      comparisonMode === 'netuads'
                         ? 'bg-indigo-600 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    ⚡ AdsManager Autonomous Flow
+                    ⚡ Netuads Autonomous Flow
                   </button>
                   <button
                     type="button"
@@ -1920,7 +1920,7 @@ export default function MarketingHomePage() {
 
             {/* Dynamic Comparison Panel */}
             <ScrollReveal delay={120}>
-              {comparisonMode === 'adsmanager' ? (
+              {comparisonMode === 'netuads' ? (
                 <div className="p-8 rounded-3xl bg-white text-slate-900 border-2 border-indigo-500/30 shadow-xl relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-50/50 rounded-full blur-3xl pointer-events-none" />
 
@@ -2086,7 +2086,7 @@ export default function MarketingHomePage() {
                         </div>
 
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic font-serif">
-                          &quot;Before AdsManager, our Sunday overnight bleed was out of control. We routinely spent ₹40,000 between midnight and 5:00 AM on clicks with a 2% conversion rate. AdsManager’s automated dayparting schedule clamped down overnight bids and reinvested the cash into 7:00 PM evening surges. Our ACoS dropped 12 points in 40 days.&quot;
+                          &quot;Before Netuads, our Sunday overnight bleed was out of control. We routinely spent ₹40,000 between midnight and 5:00 AM on clicks with a 2% conversion rate. Netuads’s automated dayparting schedule clamped down overnight bids and reinvested the cash into 7:00 PM evening surges. Our ACoS dropped 12 points in 40 days.&quot;
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2">
@@ -2119,7 +2119,7 @@ export default function MarketingHomePage() {
                         </div>
 
                         <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic font-serif">
-                          &quot;Black-box AI platforms cost us an extra 3% of ad spend and randomly overbid ₹60 on broad queries. With AdsManager, our brand directors configure exact rule templates with hard floor and ceiling caps. We review proposed changes every morning in the batch review queue before applying them in one click.&quot;
+                          &quot;Black-box AI platforms cost us an extra 3% of ad spend and randomly overbid ₹60 on broad queries. With Netuads, our brand directors configure exact rule templates with hard floor and ceiling caps. We review proposed changes every morning in the batch review queue before applying them in one click.&quot;
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2">
@@ -2331,7 +2331,7 @@ export default function MarketingHomePage() {
                 <div className="size-6 rounded bg-indigo-600 flex items-center justify-center text-white">
                   <SlidersHorizontal className="size-3.5" />
                 </div>
-                <span>AdsManager</span>
+                <span>Netuads</span>
               </div>
               <p className="text-slate-500 leading-relaxed text-xs">
                 Intelligent Amazon PPC automation platform. Setting the standard for high-precision
@@ -2394,16 +2394,16 @@ export default function MarketingHomePage() {
           {/* Prominent Legal Disclaimer as requested by User */}
           <div className="pt-8 border-t border-slate-200 flex flex-col gap-3 text-slate-400 text-[11px] leading-relaxed">
             <p>
-              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> AdsManager is an
+              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> Netuads is an
               independent analytics, reporting, and campaign optimization software platform developed
-              for Amazon advertisers and e-commerce sellers. AdsManager is not affiliated with,
+              for Amazon advertisers and e-commerce sellers. Netuads is not affiliated with,
               associated with, authorized by, endorsed by, or in any way officially connected with
               Amazon.com, Inc. or any of its subsidiaries or affiliates. Amazon, Amazon Advertising,
               Sponsored Products, Sponsored Brands, Sponsored Display, and all related names, marks,
               emblems, and images are registered trademarks of Amazon.com, Inc. or its affiliates.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 text-slate-400 font-mono text-[10px]">
-              <span>&copy; {new Date().getFullYear()} AdsManager Platform. All rights reserved.</span>
+              <span>&copy; {new Date().getFullYear()} Netuads Platform. All rights reserved.</span>
               <span>Built for High-Precision Amazon Sellers</span>
             </div>
           </div>

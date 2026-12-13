@@ -29,7 +29,7 @@ import {
 function getFriendlyErrorMessage(reason: string | null): string {
   switch (reason) {
     case 'access_denied':
-      return 'You cancelled the Amazon permission screen. To manage your ads with AdsManager, click Connect again and allow access.';
+      return 'You cancelled the Amazon permission screen. To manage your ads with Netuads, click Connect again and allow access.';
     case 'invalid_state':
       return 'The connection session expired or was already used. Click Connect again to start a fresh authorization.';
     case 'invalid_request':
@@ -209,7 +209,7 @@ function ConnectAmazonContent() {
               Select Your Amazon Advertising Profile
             </h2>
             <p className="text-sm text-slate-500 max-w-lg mx-auto">
-              Your Amazon account is connected. Choose the advertiser profile you want to manage in AdsManager.
+              Your Amazon account is connected. Choose the advertiser profile you want to manage in Netuads.
               Only <strong>India (IN)</strong> profiles are eligible.
             </p>
           </div>
@@ -402,7 +402,7 @@ function ConnectAmazonContent() {
                 Connect Amazon Advertising Account
               </h2>
               <p className="text-sm text-slate-500 leading-relaxed max-w-lg mx-auto">
-                Authorize AdsManager via Login with Amazon (LWA) to manage your Amazon Sponsored Products campaigns,
+                Authorize Netuads via Login with Amazon (LWA) to manage your Amazon Sponsored Products campaigns,
                 budgets, and real-time bid recommendations for India (INR ₹).
               </p>
             </div>

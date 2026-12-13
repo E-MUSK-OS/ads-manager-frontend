@@ -212,7 +212,7 @@ export default function Settings() {
             <h2 className="text-base sm:text-lg font-semibold">Delete Account</h2>
           </div>
           <p className="text-xs text-rose-700 mt-1">
-            Permanently delete your AdsManager account and all associated data.
+            Permanently delete your Netuads account and all associated data.
           </p>
         </div>
 
@@ -280,7 +280,7 @@ export default function Settings() {
             </p>
 
             <div className="bg-slate-50 border border-border-dim rounded-md p-3 text-xs text-slate-500 mb-6 space-y-1">
-              <p>&bull; No campaign or bid metrics will be deleted from your AdsManager history.</p>
+              <p>&bull; No campaign or bid metrics will be deleted from your Netuads history.</p>
               <p>&bull; Live campaigns running on Amazon are unaffected.</p>
               <p>&bull; Automated synchronization will remain paused until you reconnect.</p>
             </div>

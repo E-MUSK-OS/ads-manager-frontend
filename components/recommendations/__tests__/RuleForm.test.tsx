@@ -232,4 +232,35 @@ describe('RuleForm (R1.1 Fixes)', () => {
     expect(payload.actions).toEqual([]);
     expect(payload.conditions[0].metric).toBe('out_of_budget_days');
   });
+
+  it('populates dropdown options from fallback metadata when meta is null', () => {
+    render(
+      <RuleForm
+        adsAccountId={null}
+        existingRules={[]}
+        meta={null}
+        currencySymbol="₹"
+        onSuccess={vi.fn()}
+        onCancel={vi.fn()}
+        isSaving={false}
+        onSubmit={vi.fn()}
+      />
+    );
+
+    const paramSelect = screen.getByLabelText(/Affected Parameter/i) as HTMLSelectElement;
+    const dateSelect = screen.getByLabelText(/Evaluation Date Window/i) as HTMLSelectElement;
+    const metricSelect = screen.getByLabelText(/Condition 1 metric/i) as HTMLSelectElement;
+    const opSelect = screen.getByLabelText(/Condition 1 operator/i) as HTMLSelectElement;
+    const actionSelect = screen.getByLabelText(/Action 1 type/i) as HTMLSelectElement;
+
+    expect(paramSelect.options.length).toBeGreaterThan(1);
+    expect(dateSelect.options.length).toBeGreaterThan(1);
+    expect(dateSelect.value).toBe('LAST_30_DAYS');
+    expect(metricSelect.options.length).toBeGreaterThan(1);
+    expect(metricSelect.value).toBe('spend');
+    expect(opSelect.options.length).toBeGreaterThan(1);
+    expect(opSelect.value).toBe('GTE');
+    expect(actionSelect.options.length).toBeGreaterThan(1);
+    expect(actionSelect.value).toBe('INCREASE_BID');
+  });
 });

@@ -7,6 +7,7 @@ import { ActionRow } from './ActionRow';
 import { RulePreview } from './RulePreview';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ApiError } from '@/lib/api-client';
+import { DEFAULT_RECOMMENDATION_META } from './defaultMeta';
 import type {
   RuleDraft,
   Rule,
@@ -78,6 +79,8 @@ export function RuleForm({
   isSaving,
   onSubmit,
 }: RuleFormProps) {
+  const effectiveMeta = meta ?? DEFAULT_RECOMMENDATION_META;
+
   // Form State
   const [name, setName] = useState<string>(initialDraft?.name || '');
   const [affectedParameter, setAffectedParameter] = useState<AffectedParameter>(
@@ -102,7 +105,7 @@ export function RuleForm({
       return initialDraft.actions;
     }
     const defaultParam = initialDraft?.affected_parameter || 'TARGETING';
-    return [getDefaultActionForParam(defaultParam, meta)];
+    return [getDefaultActionForParam(defaultParam, effectiveMeta)];
   });
 
   // Parameter change confirmation dialog
@@ -117,16 +120,16 @@ export function RuleForm({
   const [showCancelConfirm, setShowCancelConfirm] = useState<boolean>(false);
 
   // Date filters options
-  const dateFilterOptions = meta?.date_filters
-    ? Object.entries(meta.date_filters).map(([k, label]) => ({
+  const dateFilterOptions = effectiveMeta?.date_filters
+    ? Object.entries(effectiveMeta.date_filters).map(([k, label]) => ({
         value: k,
         label,
       }))
     : [];
 
   // Affected parameters options
-  const affectedParameterOptions = meta?.affected_parameters
-    ? Object.entries(meta.affected_parameters).map(([k, val]) => ({
+  const affectedParameterOptions = effectiveMeta?.affected_parameters
+    ? Object.entries(effectiveMeta.affected_parameters).map(([k, val]) => ({
         value: k,
         label: val.label + (!val.available ? ' (Coming soon)' : ''),
         disabled: !val.available,
@@ -228,7 +231,7 @@ export function RuleForm({
     } else {
       setAffectedParameter(newParam);
       sanitizeConditions(newParam);
-      setActions([getDefaultActionForParam(newParam, meta)]);
+      setActions([getDefaultActionForParam(newParam, effectiveMeta)]);
       setIsDirty(true);
     }
   };
@@ -237,18 +240,18 @@ export function RuleForm({
     if (pendingParamChange) {
       setAffectedParameter(pendingParamChange);
       sanitizeConditions(pendingParamChange);
-      setActions([getDefaultActionForParam(pendingParamChange, meta)]);
+      setActions([getDefaultActionForParam(pendingParamChange, effectiveMeta)]);
       setPendingParamChange(null);
       setIsDirty(true);
     }
   };
 
   // Conditions management
-  const maxConditions = meta?.limits?.max_conditions || 6;
+  const maxConditions = effectiveMeta?.limits?.max_conditions || 6;
   const maxActions =
     affectedParameter === 'TARGETING' || affectedParameter === 'CAMPAIGN'
       ? 1
-      : meta?.limits?.max_actions || 4;
+      : effectiveMeta?.limits?.max_actions || 4;
 
   const isDisplayOnly = useMemo(() => {
     return conditions.some((c) => c.metric === 'out_of_budget_days');
@@ -281,7 +284,7 @@ export function RuleForm({
   // Actions management
   const handleAddAction = () => {
     if (isDisplayOnly || actions.length >= maxActions) return;
-    const defAction = getDefaultActionForParam(affectedParameter, meta);
+    const defAction = getDefaultActionForParam(affectedParameter, effectiveMeta);
     setActions((prev) => [...prev, defAction]);
     setIsDirty(true);
   };
@@ -451,7 +454,7 @@ export function RuleForm({
               }
             }}
             placeholder="e.g. Pause zero-order search terms"
-            maxLength={meta?.limits?.name_max || 100}
+            maxLength={effectiveMeta?.limits?.name_max || 100}
             className={`w-full h-8 px-2.5 rounded-md border text-sm bg-surface transition-all outline-none ${
               nameCollision || fieldErrors.name
                 ? 'border-danger focus:ring-1 focus:ring-danger'
@@ -562,7 +565,7 @@ export function RuleForm({
                 key={idx}
                 index={idx}
                 condition={cond}
-                meta={meta}
+                meta={effectiveMeta}
                 currencySymbol={currencySymbol}
                 affectedParameter={affectedParameter}
                 error={err}
@@ -621,7 +624,7 @@ export function RuleForm({
                   index={idx}
                   action={act}
                   affectedParameter={affectedParameter}
-                  meta={meta}
+                  meta={effectiveMeta}
                   currencySymbol={currencySymbol}
                   error={err}
                   onChange={handleUpdateAction}

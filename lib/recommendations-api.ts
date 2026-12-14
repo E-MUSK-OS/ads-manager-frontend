@@ -11,8 +11,9 @@ import type {
   RecommendationOutcome,
 } from './types/recommendation';
 
-export async function getRecommendationMeta(adsAccountId: number): Promise<Meta> {
-  return apiClient<Meta>(`/recommendations/meta?ads_account_id=${adsAccountId}`);
+export async function getRecommendationMeta(adsAccountId?: number | null): Promise<Meta> {
+  const query = adsAccountId ? `?ads_account_id=${adsAccountId}` : '';
+  return apiClient<Meta>(`/recommendations/meta${query}`);
 }
 
 export async function listRules(adsAccountId: number): Promise<Rule[]> {

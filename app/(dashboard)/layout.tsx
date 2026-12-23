@@ -135,7 +135,7 @@ function AccountSwitcher() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white border border-border-dim rounded-lg shadow-xl z-50 overflow-hidden">
+        <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-white border border-border-dim rounded-lg shadow-xl z-50 overflow-hidden">
           {/* Tabs: All profiles | My List */}
           <div className="p-2 border-b border-border-dim bg-slate-50">
             <div className="grid grid-cols-2 gap-1 p-0.5 bg-slate-200/70 rounded-md text-xs font-medium">
@@ -318,7 +318,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       {/* Sidebar System (Static on md+, Drawer on mobile) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-surface border-r border-border-dim flex flex-col shadow-xl md:shadow-sm transition-transform duration-200 ease-in-out md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 md:z-30 w-64 bg-surface border-r border-border-dim flex flex-col shadow-xl md:shadow-sm transition-transform duration-200 ease-in-out md:static md:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -371,7 +371,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-w-0 relative overflow-hidden">
         {/* Topbar */}
-        <header className="h-14 bg-surface border-b border-border-dim flex items-center justify-between px-3 sm:px-6 z-10 shadow-sm">
+        <header className="relative h-14 bg-surface border-b border-border-dim flex items-center justify-between px-3 sm:px-6 z-40 shadow-sm">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"

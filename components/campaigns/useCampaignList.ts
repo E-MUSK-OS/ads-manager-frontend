@@ -7,6 +7,7 @@ import {
   getCampaignAlerts,
   getCampaignsMeta,
   syncAdsAccount,
+  getSyncStatus,
   bulkAction,
   updateCampaignState,
   updateCampaignBudget,
@@ -375,6 +376,21 @@ export function useCampaignList() {
     };
   }, [fetchData]);
 
+  const waitForActiveSync = useCallback(async (accountId: number) => {
+    for (let i = 0; i < 20; i++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      try {
+        const st = await getSyncStatus(accountId);
+        if (st.sync_status !== 'syncing') {
+          return st;
+        }
+      } catch {
+        break;
+      }
+    }
+    return null;
+  }, []);
+
   // Auto-sync in background on page open if last_synced_at is > 6 hours old (Phase 0 Q4)
   useEffect(() => {
     if (!account || autoSyncedAccountsRef.current.has(account.id)) return;
@@ -394,14 +410,17 @@ export function useCampaignList() {
           await refreshAccounts();
           await fetchData();
         })
-        .catch((err) => {
-          // Non-blocking background sync error
-          if (err?.status !== 409 && err?.status !== 429) {
+        .catch(async (err) => {
+          if (err?.status === 409) {
+            await waitForActiveSync(account.id);
+          } else if (err?.status !== 429) {
             console.warn('Background auto-sync notification:', err?.message || err);
           }
+          await refreshAccounts();
+          await fetchData();
         });
     }
-  }, [account, refreshAccounts, fetchData]);
+  }, [account, refreshAccounts, fetchData, waitForActiveSync]);
 
   // Sync account
   const handleSync = async () => {
@@ -416,9 +435,21 @@ export function useCampaignList() {
       if (err?.status === 409) {
         showToast({
           title: 'Sync in progress',
-          message: 'Sync already in progress; check back shortly',
+          message: 'Waiting for the active Amazon sync to finish...',
           type: 'info',
         });
+        const finalSt = await waitForActiveSync(account.id);
+        await refreshAccounts();
+        await fetchData();
+        if (finalSt?.sync_status === 'idle') {
+          showToast({ title: 'Sync completed', message: 'Account metrics have been refreshed.', type: 'success' });
+        } else if (finalSt?.sync_status === 'failed') {
+          showToast({
+            title: 'Sync failed',
+            message: finalSt.last_run?.error_message || 'Failed to sync with Amazon Ads',
+            type: 'error',
+          });
+        }
       } else if (err?.status === 429) {
         showToast({
           title: 'Synced recently',
@@ -426,6 +457,8 @@ export function useCampaignList() {
           type: 'info',
         });
       } else {
+        await refreshAccounts();
+        await fetchData();
         showToast({
           title: 'Sync failed',
           message: err?.message || 'Failed to sync with Amazon Ads',

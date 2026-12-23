@@ -90,6 +90,7 @@ const AVAILABLE_METRICS: { key: MetricKey; label: string }[] = [
   { key: 'roas', label: 'ROAS' },
   { key: 'cpc', label: 'CPC' },
   { key: 'ctr', label: 'CTR' },
+  { key: 'cvr', label: 'CVR' },
 ];
 
 export function formatDataLabelValue(val: number, metricKey: MetricKey, rules?: any): string {
@@ -100,7 +101,7 @@ export function formatDataLabelValue(val: number, metricKey: MetricKey, rules?: 
       return compactMoney(val, rules?.symbol || '₹');
     }
     if (Number.isInteger(val) || Math.abs(val) >= 100) {
-      return moneyWhole(val);
+      return moneyWhole(val, rules);
     }
     return money(val, rules);
   }
@@ -649,32 +650,45 @@ export function PerformanceChart({
                   }
 
                   return (
-                    <Line
-                      key={m}
-                      yAxisId={axisId}
-                      type="monotone"
-                      dataKey={m}
-                      stroke={color}
-                      strokeWidth={2.5}
-                      dot={{ r: 3, fill: color }}
-                      activeDot={{ r: 5 }}
-                      label={
-                        viewDataLabels || viewChanges
-                          ? (props: any) => (
-                              <CustomChartPointLabel
-                                {...props}
-                                metric={m}
-                                data={chartData}
-                                showDataLabels={viewDataLabels}
-                                showChanges={viewChanges}
-                                color={color}
-                                rules={rules}
-                                isBar={false}
-                              />
-                            )
-                          : false
-                      }
-                    />
+                    <React.Fragment key={m}>
+                      <Line
+                        yAxisId={axisId}
+                        type="monotone"
+                        dataKey={m}
+                        stroke={color}
+                        strokeWidth={2.5}
+                        dot={{ r: 3, fill: color }}
+                        activeDot={{ r: 5 }}
+                        label={
+                          viewDataLabels || viewChanges
+                            ? (props: any) => (
+                                <CustomChartPointLabel
+                                  {...props}
+                                  metric={m}
+                                  data={chartData}
+                                  showDataLabels={viewDataLabels}
+                                  showChanges={viewChanges}
+                                  color={color}
+                                  rules={rules}
+                                  isBar={false}
+                                />
+                              )
+                            : false
+                        }
+                      />
+                      {Boolean(summary?.previous_series?.length) && (
+                        <Line
+                          yAxisId={axisId}
+                          type="monotone"
+                          dataKey={`prev_${m}`}
+                          name={`Prev ${m}`}
+                          stroke={color}
+                          strokeWidth={1.75}
+                          strokeDasharray="4 4"
+                          dot={false}
+                        />
+                      )}
+                    </React.Fragment>
                   );
                 })}
               </ComposedChart>

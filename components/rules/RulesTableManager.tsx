@@ -467,6 +467,7 @@ export function RulesTableManager({
       <div className="w-full">
         {activeModalType === 'placement' ? (
           <PlacementRuleFormModal
+            open={true}
             onClose={handleCloseForm}
             adsAccountId={account?.id ?? null}
             ruleId={editRuleId}
@@ -479,6 +480,7 @@ export function RulesTableManager({
           />
         ) : activeModalType === 'budget' ? (
           <BudgetRuleFormModal
+            open={true}
             onClose={handleCloseForm}
             adsAccountId={account?.id ?? null}
             ruleId={editRuleId}
@@ -491,6 +493,7 @@ export function RulesTableManager({
           />
         ) : activeModalType === 'targeting' ? (
           <TargetingRuleFormModal
+            open={true}
             onClose={handleCloseForm}
             adsAccountId={account?.id ?? null}
             ruleId={editRuleId}
@@ -503,6 +506,7 @@ export function RulesTableManager({
           />
         ) : (
           <SearchTermRuleFormModal
+            open={true}
             onClose={handleCloseForm}
             adsAccountId={account?.id ?? null}
             ruleId={editRuleId}

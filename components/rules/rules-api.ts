@@ -61,7 +61,7 @@ export async function updateRuleScope(
   campaignIds: number[]
 ): Promise<Rule> {
   return apiClient<Rule>(`/recommendations/rules/${ruleId}/scope`, {
-    method: 'PATCH',
+    method: 'PUT',
     body: JSON.stringify({ scope_mode: scopeMode, campaign_ids: campaignIds }),
   });
 }
@@ -69,19 +69,27 @@ export async function updateRuleScope(
 export async function bulkRulesAction(
   ids: number[],
   action: 'ENABLE' | 'DISABLE' | 'DELETE'
-): Promise<{ success: boolean; affected_count: number }> {
-  return apiClient<{ success: boolean; affected_count: number }>('/recommendations/rules/bulk', {
+): Promise<{ success: boolean; affected_count: number; results?: Array<{ id: number; success: boolean; error?: string }> }> {
+  const res = await apiClient<{ results?: Array<{ id: number; success: boolean; error?: string }> }>('/recommendations/rules/bulk', {
     method: 'POST',
     body: JSON.stringify({ ids, action }),
   });
+  const list = res.results || [];
+  const okCount = list.filter((r) => r.success).length;
+  return {
+    success: okCount > 0 || list.length === 0,
+    affected_count: okCount,
+    results: list,
+  };
 }
 
 export async function listRuleHistory(
   adsAccountId: number,
   affectedParam?: AffectedParameter
 ): Promise<any[]> {
-  const query = affectedParam ? `?affected_parameter=${affectedParam}&limit=50` : '?limit=50';
-  const res = await apiClient<{ items: any[] }>(`/recommendations/list${query}`);
+  const params = new URLSearchParams({ ads_account_id: String(adsAccountId), page_size: '50' });
+  if (affectedParam) params.set('affected_parameter', affectedParam);
+  const res = await apiClient<{ items: any[] }>(`/recommendations?${params.toString()}`);
   return res.items || [];
 }
 

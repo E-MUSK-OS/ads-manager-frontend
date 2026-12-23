@@ -42,10 +42,12 @@ export function RuleScopeModal({
     if (!open || !adsAccountId) return;
 
     setLoading(true);
-    apiClient<{ campaigns: CampaignSummary[] }>(`/campaigns?ads_account_id=${adsAccountId}&limit=200`)
+    apiClient<{ items?: CampaignSummary[]; campaigns?: CampaignSummary[] }>(
+      `/campaigns/report?ads_account_id=${adsAccountId}&page_size=200`
+    )
       .then((res) => {
         if (!active) return;
-        setCampaigns(res.campaigns || []);
+        setCampaigns(res.items || res.campaigns || []);
       })
       .catch(() => {
         if (!active) return;

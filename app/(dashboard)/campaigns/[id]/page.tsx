@@ -161,10 +161,18 @@ export function CampaignDetailContent({ params }: PageProps) {
           start: dateRange.start,
           end: dateRange.end,
           granularity,
+          compare: dateRange.compare,
         }),
       ]);
       setCampaign(cRes);
       setSummary(sRes);
+
+      const normalizeStrategy = (raw?: string | null) => {
+        if (raw === 'AUTO_FOR_SALES') return 'UP_AND_DOWN';
+        if (raw === 'LEGACY_FOR_SALES') return 'DOWN_ONLY';
+        if (raw === 'MANUAL') return 'FIXED';
+        return raw || 'DOWN_ONLY';
+      };
 
       // Populate Settings form
       setFormName(cRes.name || '');
@@ -173,7 +181,7 @@ export function CampaignDetailContent({ params }: PageProps) {
       setFormStartDate(cRes.start_date || today);
       setFormEndDate(cRes.end_date || null);
       setFormNoEndDate(!cRes.end_date);
-      setFormStrategy(cRes.bidding_strategy || 'DOWN_ONLY');
+      setFormStrategy(normalizeStrategy(cRes.bidding_strategy));
 
       // Populate quick edit states
       setQuickNameValue(cRes.name || '');
@@ -290,8 +298,10 @@ export function CampaignDetailContent({ params }: PageProps) {
   // Q6 Quick Budget Save
   const handleQuickBudgetSave = () => {
     if (!campaign) return;
-    if (quickBudgetValue < 100) {
-      showToast({ title: 'Invalid Budget', message: 'Minimum daily budget in India is ₹100.00', type: 'error' });
+    const minB = rules.min_budget || 100;
+    const sym = rules.symbol || '₹';
+    if (quickBudgetValue < minB) {
+      showToast({ title: 'Invalid Budget', message: `Minimum daily budget is ${sym}${minB.toFixed(2)}`, type: 'error' });
       return;
     }
     if (quickBudgetValue === campaign.daily_budget) {
@@ -299,8 +309,8 @@ export function CampaignDetailContent({ params }: PageProps) {
       return;
     }
 
-    const warningText = quickBudgetValue < 500
-      ? '\n\nNote: Amazon allows lower budgets, but ₹500+/day is recommended in India to collect statistically useful data.'
+    const warningText = quickBudgetValue < minB * 5
+      ? `\n\nNote: Amazon allows lower budgets, but ${sym}${minB * 5}+/day is recommended to collect statistically useful data.`
       : '';
 
     setConfirmDialog({

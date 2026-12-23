@@ -90,7 +90,7 @@ export function RecommendationCard({
   });
 
   const [editedBudget, setEditedBudget] = useState<number | null>(() => {
-    if (firstAction?.to !== undefined && firstAction.to !== null && firstAction.type.includes('budget')) {
+    if (firstAction?.to !== undefined && firstAction.to !== null && firstAction.type.toLowerCase().includes('budget')) {
       return Number(firstAction.to);
     }
     return null;
@@ -121,10 +121,10 @@ export function RecommendationCard({
 
   const handleEditAndApply = async () => {
     const customParams: Record<string, unknown> = { ...firstAction?.params };
-    if (editedBid !== null && firstAction?.type.includes('bid')) {
+    if (editedBid !== null && firstAction?.type.toLowerCase().includes('bid')) {
       customParams.new_bid = editedBid;
     }
-    if (editedBudget !== null && firstAction?.type.includes('budget')) {
+    if (editedBudget !== null && firstAction?.type.toLowerCase().includes('budget')) {
       customParams.new_budget = editedBudget;
     }
     if (firstAction?.type.toLowerCase().includes('placement')) {
@@ -567,7 +567,7 @@ export function RecommendationCard({
             </div>
           )}
 
-          {firstAction?.type.includes('budget') && (
+          {firstAction?.type.toLowerCase().includes('budget') && (
             <div className="flex flex-col gap-1.5">
               <label className="font-semibold text-text-main">
                 Adjusted Daily Budget ({currencySymbol}):

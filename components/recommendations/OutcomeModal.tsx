@@ -80,7 +80,7 @@ export function OutcomeModal({
         <Icon className="size-3" />
         <span>
           {sign}
-          {isPercent ? `${(delta * 100).toFixed(1)}%` : isPercent === false && delta % 1 === 0 ? delta : delta.toFixed(2)}
+          {isPercent ? `${delta.toFixed(1)}%` : delta % 1 === 0 ? delta : delta.toFixed(2)}
         </span>
       </span>
     );

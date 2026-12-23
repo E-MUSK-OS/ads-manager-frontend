@@ -8,6 +8,7 @@ import {
   deleteCampaignBidThreshold,
 } from '@/lib/api-client';
 import { useToast } from '@/components/ui/toast';
+import { useOptionalActiveAccount } from '@/lib/useActiveAccount';
 
 interface BidThresholdModalProps {
   open: boolean;
@@ -25,6 +26,8 @@ export function BidThresholdModal({
   onSuccess,
 }: BidThresholdModalProps) {
   const { showToast } = useToast();
+  const activeAccountCtx = useOptionalActiveAccount();
+  const currSymbol = activeAccountCtx?.rules?.symbol || '₹';
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -87,9 +90,9 @@ export function BidThresholdModal({
   } else if (acosVal !== null && isNaN(acosVal)) {
     validationError = 'Target ACOS must be a valid number.';
   } else if (minVal !== null && minVal < 0) {
-    validationError = 'Min Bid must be greater than or equal to ₹0.';
+    validationError = `Min Bid must be greater than or equal to ${currSymbol}0.`;
   } else if (maxVal !== null && maxVal < 0) {
-    validationError = 'Max Bid must be greater than or equal to ₹0.';
+    validationError = `Max Bid must be greater than or equal to ${currSymbol}0.`;
   } else if (minVal !== null && maxVal !== null && minVal > maxVal) {
     validationError = 'Min Bid cannot exceed Max Bid.';
   } else if (acosVal !== null && (acosVal < 0 || acosVal > 100)) {
@@ -226,7 +229,7 @@ export function BidThresholdModal({
                 </label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">
-                    ₹
+                    {currSymbol}
                   </span>
                   <input
                     type="number"
@@ -247,7 +250,7 @@ export function BidThresholdModal({
                 </label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">
-                    ₹
+                    {currSymbol}
                   </span>
                   <input
                     type="number"

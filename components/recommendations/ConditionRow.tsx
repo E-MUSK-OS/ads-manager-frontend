@@ -85,8 +85,8 @@ export function ConditionRow({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    // Reject exponential 'e', minus '-', plus '+'
-    if (['e', 'E', '-', '+'].includes(e.key)) {
+    // Reject exponential 'e' and plus '+', allow '-' for negative offsets/trends
+    if (['e', 'E', '+'].includes(e.key)) {
       e.preventDefault();
     }
   };

@@ -650,6 +650,8 @@ export function CampaignTable({
                 const utilizationPct =
                   c.budget_utilization_pct !== undefined
                     ? c.budget_utilization_pct
+                    : c.budget_utilization !== undefined && c.budget_utilization !== null
+                    ? Number((c.budget_utilization * 100).toFixed(1))
                     : c.daily_budget > 0
                     ? Number(((Number(c.today_spend || 0) / c.daily_budget) * 100).toFixed(1))
                     : 0;
@@ -1007,8 +1009,8 @@ export function CampaignTable({
                               onOpenChange={(open) => {
                                 if (open) {
                                   setEditingPlacementsId(c.id);
-                                  setEditingTopPct(c.placement_top_of_search_pct ?? 0);
-                                  setEditingPagesPct(c.placement_product_pages_pct ?? 0);
+                                  setEditingTopPct(c.placement_top_of_search_pct ?? c.placement_top_pct ?? 0);
+                                  setEditingPagesPct(c.placement_product_pages_pct ?? c.placement_product_page_pct ?? 0);
                                 } else {
                                   setEditingPlacementsId(null);
                                 }
@@ -1019,7 +1021,7 @@ export function CampaignTable({
                                   title="Click to edit placement multipliers"
                                 >
                                   <span>
-                                    Top: +{c.placement_top_of_search_pct ?? 0}%
+                                    Top: +{c.placement_top_of_search_pct ?? c.placement_top_pct ?? 0}%
                                   </span>
                                   <Pencil className="w-3 h-3 text-slate-500 shrink-0" />
                                 </span>

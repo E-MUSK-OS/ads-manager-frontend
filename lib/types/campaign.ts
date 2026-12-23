@@ -154,6 +154,11 @@ export interface CampaignSummaryResponse {
   series: SummarySeriesItem[];
   previous_series?: SummarySeriesItem[];
   totals: Record<string, number | null>;
+  previous_totals?: Record<string, number | null>;
+  delta_pct?: Record<string, number | null>;
+  current?: Record<string, number | null>;
+  previous?: Record<string, number | null>;
+  deltas?: Record<string, number | null>;
 }
 
 export interface CampaignAlert {

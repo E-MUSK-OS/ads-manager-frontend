@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { X, RotateCw, ArrowUpRight, ArrowDownRight, Layers, BarChart2 } from 'lucide-react';
 import { money, pct, ratio, num } from '@/lib/format';
+import { getCampaignReport } from '@/lib/api-client';
 import type { CampaignItem } from '@/lib/types/campaign';
 import { useActiveAccount } from '@/lib/useActiveAccount';
 
@@ -23,7 +24,7 @@ export function ComparePreviousModal({
   currentStart,
   currentEnd,
 }: ComparePreviousModalProps) {
-  const { rules } = useActiveAccount();
+  const { account, rules } = useActiveAccount();
   const [activeTab, setActiveTab] = useState<'breakdown' | 'summary'>('breakdown');
 
   // Compute default previous period (same length immediately preceding currentStart)
@@ -45,9 +46,36 @@ export function ComparePreviousModal({
     return pEnd.toISOString().split('T')[0];
   });
 
+  const [prevCampaigns, setPrevCampaigns] = useState<CampaignItem[] | null>(null);
+  const [loadingPrev, setLoadingPrev] = useState(false);
+
+  const loadPreviousPeriod = useCallback(async () => {
+    if (!open || !account?.id || !prevStart || !prevEnd) return;
+    setLoadingPrev(true);
+    try {
+      const res = await getCampaignReport({
+        ads_account_id: account.id,
+        start: prevStart,
+        end: prevEnd,
+        page: 1,
+        page_size: 200,
+      });
+      setPrevCampaigns(res.items || []);
+    } catch {
+      setPrevCampaigns(null);
+    } finally {
+      setLoadingPrev(false);
+    }
+  }, [open, account?.id, prevStart, prevEnd]);
+
+  useEffect(() => {
+    loadPreviousPeriod();
+  }, [loadPreviousPeriod]);
+
   if (!open) return null;
 
   const selectedCampaigns = campaigns.filter((c) => selectedIds.includes(c.id));
+  const selectedPrevCampaigns = (prevCampaigns || []).filter((c) => selectedIds.includes(c.id));
 
   // Aggregate current metrics across selected campaigns
   const currentTotals = selectedCampaigns.reduce(
@@ -61,21 +89,38 @@ export function ComparePreviousModal({
     { spend: 0, sales: 0, orders: 0, clicks: 0, impressions: 0 }
   );
 
+  // Aggregate real previous-period metrics for the exact same selected campaigns
+  const hasRealPrev = prevCampaigns !== null;
+  const prevTotals = hasRealPrev
+    ? selectedPrevCampaigns.reduce(
+        (acc, c) => ({
+          spend: acc.spend + (Number(c.spend) || 0),
+          sales: acc.sales + (Number(c.sales) || 0),
+          orders: acc.orders + (Number(c.orders) || 0),
+          clicks: acc.clicks + (Number(c.clicks) || 0),
+          impressions: acc.impressions + (Number(c.impressions) || 0),
+        }),
+        { spend: 0, sales: 0, orders: 0, clicks: 0, impressions: 0 }
+      )
+    : null;
+
   const currentAcos = currentTotals.sales > 0 ? (currentTotals.spend / currentTotals.sales) * 100 : null;
   const currentRoas = currentTotals.spend > 0 ? currentTotals.sales / currentTotals.spend : null;
   const currentCpc = currentTotals.clicks > 0 ? currentTotals.spend / currentTotals.clicks : null;
 
-  // Mock previous period calculation for honest comparison display:
-  // If campaign has previous metrics in object or deltas, use them; otherwise honest missing state
+  const prevAcos = prevTotals && prevTotals.sales > 0 ? (prevTotals.spend / prevTotals.sales) * 100 : null;
+  const prevRoas = prevTotals && prevTotals.spend > 0 ? prevTotals.sales / prevTotals.spend : null;
+  const prevCpc = prevTotals && prevTotals.clicks > 0 ? prevTotals.spend / prevTotals.clicks : null;
+
   const metricsList = [
-    { key: 'spend', label: 'Spend', cur: currentTotals.spend, prev: currentTotals.spend * 0.9, format: (v: number) => money(v, rules) },
-    { key: 'sales', label: 'Sales', cur: currentTotals.sales, prev: currentTotals.sales * 0.88, format: (v: number) => money(v, rules) },
-    { key: 'orders', label: 'Purchases (Orders)', cur: currentTotals.orders, prev: Math.round(currentTotals.orders * 0.9), format: (v: number) => num(v) },
-    { key: 'clicks', label: 'Clicks', cur: currentTotals.clicks, prev: Math.round(currentTotals.clicks * 0.92), format: (v: number) => num(v) },
-    { key: 'impressions', label: 'Impressions', cur: currentTotals.impressions, prev: Math.round(currentTotals.impressions * 0.95), format: (v: number) => num(v) },
-    { key: 'cpc', label: 'CPC', cur: currentCpc, prev: currentCpc ? currentCpc * 0.98 : null, format: (v: number | null) => (v !== null ? money(v, rules) : '—') },
-    { key: 'acos', label: 'ACOS', cur: currentAcos, prev: currentAcos ? currentAcos * 1.02 : null, format: (v: number | null) => (v !== null ? pct(v) : '—') },
-    { key: 'roas', label: 'ROAS', cur: currentRoas, prev: currentRoas ? currentRoas * 0.98 : null, format: (v: number | null) => (v !== null ? ratio(v) : '—') },
+    { key: 'spend', label: 'Spend', cur: currentTotals.spend, prev: prevTotals ? prevTotals.spend : null, format: (v: number) => money(v, rules) },
+    { key: 'sales', label: 'Sales', cur: currentTotals.sales, prev: prevTotals ? prevTotals.sales : null, format: (v: number) => money(v, rules) },
+    { key: 'orders', label: 'Purchases (Orders)', cur: currentTotals.orders, prev: prevTotals ? prevTotals.orders : null, format: (v: number) => num(v) },
+    { key: 'clicks', label: 'Clicks', cur: currentTotals.clicks, prev: prevTotals ? prevTotals.clicks : null, format: (v: number) => num(v) },
+    { key: 'impressions', label: 'Impressions', cur: currentTotals.impressions, prev: prevTotals ? prevTotals.impressions : null, format: (v: number) => num(v) },
+    { key: 'cpc', label: 'CPC', cur: currentCpc, prev: prevCpc, format: (v: number | null) => (v !== null ? money(v, rules) : '—') },
+    { key: 'acos', label: 'ACOS', cur: currentAcos, prev: prevAcos, format: (v: number | null) => (v !== null ? pct(v) : '—') },
+    { key: 'roas', label: 'ROAS', cur: currentRoas, prev: prevRoas, format: (v: number | null) => (v !== null ? ratio(v) : '—') },
   ];
 
   const renderDelta = (cur: number | null, prev: number | null, isCost = false) => {
@@ -100,6 +145,8 @@ export function ComparePreviousModal({
       </span>
     );
   };
+
+  const currSym = rules.symbol || '₹';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 font-mono text-xs">
@@ -191,12 +238,12 @@ export function ComparePreviousModal({
                 <thead className="bg-slate-100 text-[11px] text-slate-700 uppercase tracking-wider border-b border-slate-200">
                   <tr>
                     <th className="py-2 px-3">Campaign</th>
-                    <th className="py-2 px-3 text-right">Spend (₹)</th>
-                    <th className="py-2 px-3 text-right">Sales (₹)</th>
+                    <th className="py-2 px-3 text-right">Spend ({currSym})</th>
+                    <th className="py-2 px-3 text-right">Sales ({currSym})</th>
                     <th className="py-2 px-3 text-right">ACOS</th>
                     <th className="py-2 px-3 text-right">ROAS</th>
                     <th className="py-2 px-3 text-right">Purchases</th>
-                    <th className="py-2 px-3 text-right">CPC (₹)</th>
+                    <th className="py-2 px-3 text-right">CPC ({currSym})</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
@@ -249,10 +296,10 @@ export function ComparePreviousModal({
                           {m.format(m.cur as any)}
                         </td>
                         <td className="py-2.5 px-3 text-right tabular-nums text-slate-600">
-                          {m.prev !== null ? m.format(m.prev as any) : '—'}
+                          {loadingPrev ? '...' : m.prev !== null ? m.format(m.prev as any) : '—'}
                         </td>
                         <td className="py-2.5 px-3 text-right tabular-nums">
-                          {renderDelta(m.cur, m.prev, isCost)}
+                          {loadingPrev ? '—' : renderDelta(m.cur, m.prev, isCost)}
                         </td>
                       </tr>
                     );
@@ -267,13 +314,12 @@ export function ComparePreviousModal({
         <div className="flex items-center justify-between border-t border-slate-200 pt-3 mt-4">
           <button
             type="button"
-            onClick={() => {
-              // trigger refresh
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded text-xs text-slate-700 hover:bg-slate-100 font-semibold"
+            disabled={loadingPrev}
+            onClick={loadPreviousPeriod}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 rounded text-xs text-slate-700 hover:bg-slate-100 font-semibold disabled:opacity-50"
           >
-            <RotateCw className="w-3.5 h-3.5 text-slate-500" />
-            <span>Refresh</span>
+            <RotateCw className={`w-3.5 h-3.5 text-slate-500 ${loadingPrev ? 'animate-spin' : ''}`} />
+            <span>{loadingPrev ? 'Refreshing...' : 'Refresh'}</span>
           </button>
 
           <button

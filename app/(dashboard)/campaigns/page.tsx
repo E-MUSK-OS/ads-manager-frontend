@@ -73,6 +73,10 @@ function CampaignsPageContent() {
   }, []);
 
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  useEffect(() => {
+    setSelectedIds([]);
+  }, [account?.id]);
+
   const [chartMetrics, setChartMetrics] = useState<MetricKey[]>(['spend', 'sales']);
 
   const handleSelectMetric = (metric: MetricKey) => {

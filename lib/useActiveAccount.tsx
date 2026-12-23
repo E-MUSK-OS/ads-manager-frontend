@@ -5,6 +5,8 @@ import { apiClient } from './api-client';
 import { AdsAccount, MarketplaceRules } from './types/campaign';
 import { getAccessToken } from './auth';
 
+export type { AdsAccount, MarketplaceRules };
+
 export function todayIn(tz: string = 'Asia/Kolkata'): string {
   try {
     return new Intl.DateTimeFormat('en-CA', { timeZone: tz || 'Asia/Kolkata' }).format(new Date());

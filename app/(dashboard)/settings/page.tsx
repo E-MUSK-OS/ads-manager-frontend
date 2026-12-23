@@ -65,7 +65,7 @@ export default function Settings() {
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [activeAccountCtx?.account?.id]);
 
   const openDisconnectModal = (profileId?: string) => {
     setDisconnectingProfileId(profileId);

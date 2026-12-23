@@ -448,7 +448,13 @@ export function useCampaignList() {
         const finalSt = await waitForActiveSync(account.id);
         await refreshAccounts();
         await fetchData();
-        if (finalSt?.sync_status === 'idle') {
+        if (finalSt?.last_run?.status === 'awaiting_reports' || (finalSt?.pending_reports_count ?? 0) > 0) {
+          showToast({
+            title: 'Campaigns synced — metrics queued on Amazon',
+            message: 'Performance reports are generating on Amazon servers and will populate automatically once ready.',
+            type: 'info',
+          });
+        } else if (finalSt?.sync_status === 'idle') {
           showToast({ title: 'Sync completed', message: 'Account metrics have been refreshed.', type: 'success' });
         } else if (finalSt?.sync_status === 'failed') {
           showToast({
@@ -463,13 +469,19 @@ export function useCampaignList() {
       if (res?.sync_status === 'syncing' || res?.status === 'started') {
         showToast({
           title: 'Sync started',
-          message: 'Fetching Amazon Ads campaigns and reports...',
+          message: 'Fetching Amazon Ads campaigns and queuing performance reports...',
           type: 'info',
         });
         const finalSt = await waitForActiveSync(account.id);
         await refreshAccounts();
         await fetchData();
-        if (finalSt?.sync_status === 'idle') {
+        if (finalSt?.last_run?.status === 'awaiting_reports' || (finalSt?.pending_reports_count ?? 0) > 0) {
+          showToast({
+            title: 'Campaigns synced — metrics queued on Amazon',
+            message: 'Performance reports are generating on Amazon servers and will populate automatically once ready.',
+            type: 'info',
+          });
+        } else if (finalSt?.sync_status === 'idle') {
           showToast({ title: 'Sync completed', message: 'Account metrics have been refreshed.', type: 'success' });
         } else if (finalSt?.sync_status === 'failed') {
           showToast({

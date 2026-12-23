@@ -51,6 +51,7 @@ export const DEFAULT_RECOMMENDATION_META: Meta = {
   },
   affected_parameters: {
     CAMPAIGN: { label: 'Campaign', available: true },
+    PLACEMENT: { label: 'Placement', available: true },
     TARGETING: { label: 'Targeting', available: true },
     SEARCH_TERM: { label: 'Search Term', available: true },
   },

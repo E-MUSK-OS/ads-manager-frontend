@@ -95,7 +95,15 @@ function CreateCampaignContent() {
 
       // Scroll/focus first invalid element
       const firstKey = Object.keys(val.errors)[0];
-      const el = document.querySelector(`[aria-invalid="true"], #${firstKey}`);
+      const fieldIdMap: Record<string, string> = {
+        name: 'camp-name',
+        daily_budget: 'camp-budget',
+        ad_group_name: 'camp-adgroup-name',
+        placement_top_pct: 'top-placement',
+        placement_rest_pct: 'rest-placement',
+        placement_product_page_pct: 'product-page-placement',
+      };
+      const el = document.querySelector(`[aria-invalid="true"], #${fieldIdMap[firstKey] || firstKey}`);
       el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -174,7 +182,14 @@ function CreateCampaignContent() {
     }
   };
 
-  const countryName = 'India';
+  const MP_COUNTRY_NAME: Record<string, string> = {
+    IN: 'India', US: 'United States', UK: 'United Kingdom', GB: 'United Kingdom',
+    CA: 'Canada', DE: 'Germany', FR: 'France', IT: 'Italy', ES: 'Spain',
+    NL: 'Netherlands', JP: 'Japan', AU: 'Australia', AE: 'UAE', SA: 'Saudi Arabia',
+    SG: 'Singapore', MX: 'Mexico', BR: 'Brazil',
+  };
+  const mpCode = (account?.marketplace || 'IN').toUpperCase();
+  const countryName = MP_COUNTRY_NAME[mpCode] || mpCode;
   const nextStepName = STEPS[draft.step]?.title || 'Next';
 
   return (

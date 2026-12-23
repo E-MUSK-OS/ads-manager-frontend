@@ -18,6 +18,7 @@ import { MoneyInput } from '@/components/ui/MoneyInput';
 import { PercentInput } from '@/components/ui/PercentInput';
 import { money, pct, ratio, num } from '@/lib/format';
 import type { CampaignItem } from '@/lib/types/campaign';
+import { useOptionalActiveAccount } from '@/lib/useActiveAccount';
 
 export interface BulkBarProps {
   selectedIds: number[];
@@ -48,6 +49,17 @@ export function BulkBar({
   onAction,
   onClearSelection,
 }: BulkBarProps) {
+  const activeAccountCtx = useOptionalActiveAccount();
+  const rules = activeAccountCtx?.rules || {
+    currency: 'INR',
+    symbol: '₹',
+    locale: 'en-IN',
+    tz: 'Asia/Kolkata',
+    min_budget: 100.0,
+    recommended_budget: 500.0,
+    min_bid: 1.0,
+    max_bid: 5000.0,
+  };
   const [archiveConfirmOpen, setArchiveConfirmOpen] = useState(false);
   const [budgetModalOpen, setBudgetModalOpen] = useState(false);
   const [budgetMode, setBudgetMode] = useState<BudgetMode>('BUDGET_SET');
@@ -92,19 +104,20 @@ export function BulkBar({
     const selectedRows = campaigns.filter((c) => selectedIds.includes(c.id));
     if (selectedRows.length === 0) return;
 
+    const curr = rules.currency || 'INR';
     const headers = [
       'Campaign ID',
       'Name',
       'State',
       'Delivery Status',
-      'Daily Budget (INR)',
-      'Spend (INR)',
-      'Sales (INR)',
+      `Daily Budget (${curr})`,
+      `Spend (${curr})`,
+      `Sales (${curr})`,
       'Orders',
       'Clicks',
       'Impressions',
       'CTR (%)',
-      'CPC (INR)',
+      `CPC (${curr})`,
       'ACOS (%)',
       'ROAS',
       'Bidding Strategy',
@@ -138,7 +151,7 @@ export function BulkBar({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `selected_campaigns_inr_${selectedIds.length}.csv`);
+    link.setAttribute('download', `selected_campaigns_${(rules.currency || 'INR').toLowerCase()}_${selectedIds.length}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -352,11 +365,11 @@ export function BulkBar({
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {[
-                { id: 'BUDGET_SET', label: 'Set new fixed budget (₹)' },
+                { id: 'BUDGET_SET', label: `Set new fixed budget (${rules.symbol || '₹'})` },
                 { id: 'BUDGET_INCREASE_PCT', label: 'Increase by percentage (%)' },
                 { id: 'BUDGET_DECREASE_PCT', label: 'Decrease by percentage (%)' },
-                { id: 'BUDGET_INCREASE_AMT', label: 'Increase by amount (₹)' },
-                { id: 'BUDGET_DECREASE_AMT', label: 'Decrease by amount (₹)' },
+                { id: 'BUDGET_INCREASE_AMT', label: `Increase by amount (${rules.symbol || '₹'})` },
+                { id: 'BUDGET_DECREASE_AMT', label: `Decrease by amount (${rules.symbol || '₹'})` },
               ].map((opt) => (
                 <label
                   key={opt.id}
@@ -381,7 +394,7 @@ export function BulkBar({
 
           <div>
             <label className="block text-[11px] font-medium uppercase tracking-wider text-slate-500 mb-1">
-              {budgetMode.includes('PCT') ? 'Percentage (%)' : 'Amount (₹)'}
+              {budgetMode.includes('PCT') ? 'Percentage (%)' : `Amount (${rules.symbol || '₹'})`}
             </label>
             {budgetMode.includes('PCT') ? (
               <PercentInput
@@ -393,10 +406,10 @@ export function BulkBar({
             ) : (
               <MoneyInput
                 value={budgetValue}
-                onChange={(val) => setBudgetValue(val || 100)}
-                symbol="₹"
-                min={budgetMode === 'BUDGET_SET' ? 100 : 1}
-                helperText={budgetMode === 'BUDGET_SET' ? 'Min daily budget is ₹100.00' : undefined}
+                onChange={(val) => setBudgetValue(val || (rules.min_budget || 100))}
+                symbol={rules.symbol || '₹'}
+                min={budgetMode === 'BUDGET_SET' ? (rules.min_budget || 100) : 1}
+                helperText={budgetMode === 'BUDGET_SET' ? `Min daily budget is ${money(rules.min_budget || 100, rules)}` : undefined}
               />
             )}
           </div>
@@ -404,24 +417,24 @@ export function BulkBar({
           <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border-dim">
             <div>
               <label className="block text-[11px] text-slate-500 mb-1">
-                Minimum Budget Floor (₹)
+                Minimum Budget Floor ({rules.symbol || '₹'})
               </label>
               <MoneyInput
                 value={budgetFloor}
-                onChange={(val) => setBudgetFloor(val || 100)}
-                symbol="₹"
-                min={100}
-                helperText="Floor: ₹100.00"
+                onChange={(val) => setBudgetFloor(val || (rules.min_budget || 100))}
+                symbol={rules.symbol || '₹'}
+                min={rules.min_budget || 100}
+                helperText={`Floor: ${money(rules.min_budget || 100, rules)}`}
               />
             </div>
             <div>
               <label className="block text-[11px] text-slate-500 mb-1">
-                Maximum Budget Cap (₹, optional)
+                Maximum Budget Cap ({rules.symbol || '₹'}, optional)
               </label>
               <MoneyInput
                 value={budgetCap ?? null}
                 onChange={(val) => setBudgetCap(val ?? undefined)}
-                symbol="₹"
+                symbol={rules.symbol || '₹'}
                 placeholder="No ceiling"
               />
             </div>

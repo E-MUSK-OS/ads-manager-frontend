@@ -5,6 +5,7 @@ import { Filter, X, ChevronDown, Bookmark } from 'lucide-react';
 import { Popover } from '@/components/ui/Popover';
 import type { FilterState } from './useCampaignList';
 import { getSavedFilters, createSavedFilter, deleteSavedFilter } from '@/lib/api-client';
+import { useOptionalActiveAccount } from '@/lib/useActiveAccount';
 
 interface FilterBarProps {
   filters: FilterState;
@@ -21,6 +22,17 @@ interface SavedFilterItem {
 const STORAGE_KEY = 'netuads_saved_filters';
 
 export function FilterBar({ filters, onChange }: FilterBarProps) {
+  const activeAccountCtx = useOptionalActiveAccount();
+  const rules = activeAccountCtx?.rules || {
+    currency: 'INR',
+    symbol: '₹',
+    locale: 'en-IN',
+    tz: 'Asia/Kolkata',
+    min_budget: 100.0,
+    recommended_budget: 500.0,
+    min_bid: 1.0,
+    max_bid: 5000.0,
+  };
   const [activePopover, setActivePopover] = useState<string | null>(null);
   const [saveModalOpen, setSaveModalOpen] = useState(false);
   const [saveName, setSaveName] = useState('');
@@ -415,7 +427,7 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
                 : 'bg-red-50 text-red-800 border-red-300 hover:bg-red-100 font-medium'
             }`}
           >
-            Bleeding (Spend &gt; ₹0, Orders = 0)
+            Bleeding (Spend &gt; {rules.symbol}0, Orders = 0)
           </button>
         </div>
 

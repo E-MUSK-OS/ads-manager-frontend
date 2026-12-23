@@ -36,8 +36,8 @@ export function KpiCards({
 
   // Extract current, previous, deltas from server-computed summary
   const current = summary?.current || summary?.totals || totals || {};
-  const previous = summary?.previous || {};
-  const deltas = summary?.deltas || {};
+  const previous = summary?.previous || summary?.previous_totals || {};
+  const deltas = summary?.deltas || summary?.delta_pct || {};
 
   // Standard KPI cards: Spend, Sales, ACOS, ROAS, Impressions, Clicks, CTR, CPC, Orders
   const cardKeys: MetricKey[] = [
@@ -140,7 +140,7 @@ export function KpiCards({
       case 'spend':
       case 'sales':
       case 'cpc':
-        return `${sign}₹${Math.abs(absVal).toFixed(2)}`;
+        return `${sign}${absVal < 0 ? '-' : ''}${rules.symbol}${Math.abs(absVal).toFixed(2)}`;
       case 'acos':
       case 'ctr':
       case 'cvr':

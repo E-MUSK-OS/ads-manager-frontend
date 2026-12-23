@@ -330,6 +330,7 @@ export interface SyncStatusResponse {
   sync_status: string;
   connection_status: string;
   last_synced_at: string | null;
+  pending_reports_count?: number;
   last_run: {
     id: number;
     status: string;
@@ -339,6 +340,11 @@ export interface SyncStatusResponse {
     campaigns_count: number;
     metrics_rows_count: number;
     error_message?: string | null;
+    pending_reports?: Array<{
+      kind: string;
+      report_id: string;
+      status: string;
+    }>;
   } | null;
 }
 
@@ -347,6 +353,13 @@ export async function getSyncStatus(
   signal?: AbortSignal
 ): Promise<SyncStatusResponse> {
   return apiClient<SyncStatusResponse>(`/ads-accounts/${accountId}/sync-status`, { signal });
+}
+
+export async function pollPendingReports(
+  accountId: number,
+  signal?: AbortSignal
+): Promise<{ ok: boolean; status: string; pending_count: number; ingested_rows: number }> {
+  return apiClient(`/ads-accounts/${accountId}/sync/poll-pending`, { method: 'POST', signal });
 }
 
 export async function syncAdsAccount(

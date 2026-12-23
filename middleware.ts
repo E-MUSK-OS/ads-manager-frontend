@@ -7,6 +7,7 @@ export function middleware(request: NextRequest) {
   if (
     request.nextUrl.pathname.startsWith('/campaigns') ||
     request.nextUrl.pathname.startsWith('/recommendations') ||
+    request.nextUrl.pathname.startsWith('/rules') ||
     request.nextUrl.pathname.startsWith('/settings') ||
     request.nextUrl.pathname.startsWith('/connect-amazon')
   ) {

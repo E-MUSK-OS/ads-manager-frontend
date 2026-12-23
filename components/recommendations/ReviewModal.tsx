@@ -56,7 +56,7 @@ export function ReviewModal({
 
   // Filters & Search (Reference Tool Parity)
   const [searchQuery, setSearchQuery] = useState('');
-  const [paramFilter, setParamFilter] = useState<'ALL' | 'CAMPAIGN' | 'TARGETING' | 'SEARCH_TERM'>('ALL');
+  const [paramFilter, setParamFilter] = useState<'ALL' | 'CAMPAIGN' | 'PLACEMENT' | 'TARGETING' | 'SEARCH_TERM'>('ALL');
 
   // Q20: Default ranking by spend at stake (window spend) descending
   const [sortField, setSortField] = useState<SortField>('spend');
@@ -479,6 +479,17 @@ export function ReviewModal({
                   }`}
                 >
                   Campaigns ({selectedRecs.filter((r) => r.affected_parameter === 'CAMPAIGN').length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setParamFilter('PLACEMENT')}
+                  className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
+                    paramFilter === 'PLACEMENT'
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  Placement ({selectedRecs.filter((r) => r.affected_parameter === 'PLACEMENT').length})
                 </button>
                 <button
                   type="button"

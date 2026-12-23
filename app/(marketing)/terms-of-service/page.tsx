@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/marketing/ThemeToggle';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import {
-  SlidersHorizontal,
   Scale,
   ShieldAlert,
   Lock,
@@ -53,13 +53,8 @@ export default function TermsOfServicePage() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="size-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
-              <SlidersHorizontal className="size-4" />
-            </div>
-            <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Netu<span className="text-indigo-600">ads</span>
-            </span>
+          <Link href="/" className="flex items-center group">
+            <BrandLogo size="md" />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -207,7 +202,7 @@ export default function TermsOfServicePage() {
             className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-4"
           >
             <ArrowLeft className="size-3.5" />
-            <span>Back to Netuads</span>
+            <span>Back to NetuAdvertise</span>
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -220,7 +215,7 @@ export default function TermsOfServicePage() {
                 Terms of Service
               </h1>
               <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                Review the terms and conditions governing your use of Netuads, our automated Amazon
+                Review the terms and conditions governing your use of NetuAdvertise, our automated Amazon
                 advertising tools, billing policies, and API integration responsibilities.
               </p>
             </div>
@@ -346,9 +341,9 @@ export default function TermsOfServicePage() {
                 </h2>
                 <p>
                   These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding contract between you
-                  (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) and Netuads
+                  (&ldquo;Customer&rdquo;, &ldquo;User&rdquo;, or &ldquo;you&rdquo;) and NetuAdvertise
                   (&ldquo;Platform&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), governing your
-                  access to and utilization of the Netuads web application, automation engines, analytics
+                  access to and utilization of the NetuAdvertise web application, automation engines, analytics
                   dashboards, and related APIs.
                 </p>
                 <p>
@@ -375,7 +370,7 @@ export default function TermsOfServicePage() {
                   2. Platform Capabilities &amp; Tools
                 </h2>
                 <p>
-                  Netuads provides software-as-a-service (SaaS) tools designed for Amazon sellers, vendors, and
+                  NetuAdvertise provides software-as-a-service (SaaS) tools designed for Amazon sellers, vendors, and
                   authorized agencies, including:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
@@ -440,7 +435,7 @@ export default function TermsOfServicePage() {
                       b. Programmatic API Execution Grant
                     </h4>
                     <p className="text-xs text-slate-600 mt-1">
-                      You grant Netuads revocable permission to communicate with the Amazon Advertising API on your
+                      You grant NetuAdvertise revocable permission to communicate with the Amazon Advertising API on your
                       behalf to read advertising performance metrics and programmatically execute bid updates, budget
                       adjustments, keyword additions, and negative search term placements in accordance with your manual
                       inputs or enabled automated rules.
@@ -452,8 +447,8 @@ export default function TermsOfServicePage() {
                       c. Revocation of Authorization
                     </h4>
                     <p className="text-xs text-slate-600 mt-1">
-                      You may revoke Netuads’s authorization at any moment either through the account settings
-                      inside Netuads or directly within your Amazon Advertising Console under &ldquo;Manage App
+                      You may revoke NetuAdvertise’s authorization at any moment either through the account settings
+                      inside NetuAdvertise or directly within your Amazon Advertising Console under &ldquo;Manage App
                       Permissions&rdquo;.
                     </p>
                   </div>
@@ -480,8 +475,8 @@ export default function TermsOfServicePage() {
                     <span>Not An Official Amazon Partner</span>
                   </div>
                   <p className="text-xs text-amber-900 leading-relaxed">
-                    Netuads is an independent third-party software application developed for Amazon sellers and
-                    brands. <strong>Netuads is not affiliated with, endorsed by, sponsored by, or an official
+                    NetuAdvertise is an independent third-party software application developed for Amazon sellers and
+                    brands. <strong>NetuAdvertise is not affiliated with, endorsed by, sponsored by, or an official
                     partner of Amazon.com, Inc. or any of its subsidiaries or affiliates.</strong>
                   </p>
                   <p className="text-xs text-amber-900 leading-relaxed">
@@ -506,7 +501,7 @@ export default function TermsOfServicePage() {
                   5. Subscriptions, Fees &amp; Billing
                 </h2>
                 <p>
-                  Netuads operates on a recurring software subscription model:
+                  NetuAdvertise operates on a recurring software subscription model:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
                   <li>
@@ -538,7 +533,7 @@ export default function TermsOfServicePage() {
                 <h2 className="text-xl font-bold text-slate-900 tracking-tight">
                   6. Acceptable Use Policy
                 </h2>
-                <p>You agree not to misuse the Netuads platform. Specifically, you must not:</p>
+                <p>You agree not to misuse the NetuAdvertise platform. Specifically, you must not:</p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600">
                   <li>
                     Use the platform to execute automated bidding strategies that violate Amazon Advertising Terms or
@@ -570,7 +565,7 @@ export default function TermsOfServicePage() {
                   7. Advertising Performance &amp; Marketplace Risks
                 </h2>
                 <p>
-                  While Netuads provides analytical insights, rule-based automations, and recommendations designed
+                  While NetuAdvertise provides analytical insights, rule-based automations, and recommendations designed
                   to enhance campaign efficiency, advertising performance is inherently dependent upon marketplace
                   dynamics:
                 </p>
@@ -606,14 +601,14 @@ export default function TermsOfServicePage() {
                   8. Limitation of Liability
                 </h2>
                 <p>
-                  To the maximum extent permitted by applicable law, in no event shall Netuads, its founders,
+                  To the maximum extent permitted by applicable law, in no event shall NetuAdvertise, its founders,
                   officers, directors, employees, or contractors be liable for any indirect, incidental, special,
                   consequential, exemplary, or punitive damages, including loss of profits, advertising spend
                   discrepancies, Amazon account suspension, loss of business goodwill, or operational interruptions.
                 </p>
                 <p>
                   Our total cumulative liability arising out of or related to these Terms or the Platform shall be
-                  strictly limited to the aggregate subscription fees paid by you to Netuads during the three (3)
+                  strictly limited to the aggregate subscription fees paid by you to NetuAdvertise during the three (3)
                   months immediately preceding the event giving rise to liability.
                 </p>
               </section>
@@ -631,8 +626,8 @@ export default function TermsOfServicePage() {
                   9. Intellectual Property &amp; User Data Ownership
                 </h2>
                 <p>
-                  <strong>Platform Ownership:</strong> Netuads and its software code, UI designs, rule execution
-                  architecture, documentation, and trademarks remain the exclusive intellectual property of Netuads.
+                  <strong>Platform Ownership:</strong> NetuAdvertise and its software code, UI designs, rule execution
+                  architecture, documentation, and trademarks remain the exclusive intellectual property of NetuAdvertise.
                 </p>
                 <p>
                   <strong>Customer Data Ownership:</strong> You retain all ownership, rights, and title to your Amazon
@@ -721,7 +716,7 @@ export default function TermsOfServicePage() {
                   </div>
                   <div>
                     <span className="text-slate-500">Service:</span>{' '}
-                    <span className="text-slate-800">Netuads Software Platform</span>
+                    <span className="text-slate-800">NetuAdvertise Software Platform</span>
                   </div>
                   <div className="text-[11px] text-slate-500 font-sans pt-1">
                     Formal legal notices must be delivered via email to legal@netuads.com.
@@ -741,11 +736,8 @@ export default function TermsOfServicePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
             {/* Column 1: Brand Info */}
             <div className="flex flex-col gap-3 col-span-2 md:col-span-1">
-              <div className="flex items-center gap-2 font-mono text-base font-bold text-slate-900">
-                <div className="size-6 rounded bg-indigo-600 flex items-center justify-center text-white">
-                  <SlidersHorizontal className="size-3.5" />
-                </div>
-                <span>Netuads</span>
+              <div className="flex items-center">
+                <BrandLogo size="sm" />
               </div>
               <p className="text-slate-500 leading-relaxed text-xs">
                 Intelligent Amazon PPC automation platform. Setting the standard for high-precision
@@ -808,16 +800,16 @@ export default function TermsOfServicePage() {
           {/* Prominent Legal Disclaimer */}
           <div className="pt-8 border-t border-slate-200 flex flex-col gap-3 text-slate-400 text-[11px] leading-relaxed">
             <p>
-              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> Netuads is an
+              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> NetuAdvertise is an
               independent analytics, reporting, and campaign optimization software platform developed
-              for Amazon advertisers and e-commerce sellers. Netuads is not affiliated with,
+              for Amazon advertisers and e-commerce sellers. NetuAdvertise is not affiliated with,
               associated with, authorized by, endorsed by, or in any way officially connected with
               Amazon.com, Inc. or any of its subsidiaries or affiliates. Amazon, Amazon Advertising,
               Sponsored Products, Sponsored Brands, Sponsored Display, and all related names, marks,
               emblems, and images are registered trademarks of Amazon.com, Inc. or its affiliates.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 text-slate-400 font-mono text-[10px]">
-              <span>&copy; {new Date().getFullYear()} Netuads Platform. All rights reserved.</span>
+              <span>&copy; {new Date().getFullYear()} NetuAdvertise Platform. All rights reserved.</span>
               <span>Transparent &amp; Fair Commercial Terms</span>
             </div>
           </div>

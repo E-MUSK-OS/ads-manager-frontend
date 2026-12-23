@@ -20,16 +20,18 @@ import {
   connectAmazonAds,
   getAmazonAccounts,
   selectAmazonAccount,
+  selectAmazonAccounts,
   getAmazonStatus,
   disconnectAmazonAds,
   AmazonProfileItem,
   AmazonStatusData,
 } from '@/lib/api-client';
+import { useOptionalActiveAccount } from '@/lib/useActiveAccount';
 
 function getFriendlyErrorMessage(reason: string | null): string {
   switch (reason) {
     case 'access_denied':
-      return 'You cancelled the Amazon permission screen. To manage your ads with Netuads, click Connect again and allow access.';
+      return 'You cancelled the Amazon permission screen. To manage your ads with NetuAdvertise, click Connect again and allow access.';
     case 'invalid_state':
       return 'The connection session expired or was already used. Click Connect again to start a fresh authorization.';
     case 'invalid_request':
@@ -48,19 +50,21 @@ function getFriendlyErrorMessage(reason: string | null): string {
 function ConnectAmazonContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const activeAccountCtx = useOptionalActiveAccount();
 
   const statusParam = searchParams.get('status');
   const reasonParam = searchParams.get('reason');
   const needsRefreshParam = searchParams.get('needs_profile_refresh');
 
   const [loading, setLoading] = useState(false);
+  const [selectedRegion, setSelectedRegion] = useState<'EU' | 'NA' | 'FE'>('EU');
   const [fetchingStatus, setFetchingStatus] = useState(true);
   const [connectionStatus, setConnectionStatus] = useState<AmazonStatusData | null>(null);
 
   // Profile picker state (for status === 'success')
   const [profiles, setProfiles] = useState<AmazonProfileItem[]>([]);
   const [loadingProfiles, setLoadingProfiles] = useState(false);
-  const [selectedProfileId, setSelectedProfileId] = useState<string>('');
+  const [selectedProfileIds, setSelectedProfileIds] = useState<string[]>([]);
   const [savingSelection, setSavingSelection] = useState(false);
   const [profilesError, setProfilesError] = useState('');
 
@@ -100,15 +104,16 @@ function ConnectAmazonContent() {
       const list = res.data?.profiles || [];
       setProfiles(list);
 
-      // Auto-select the currently selected profile or the first selectable Indian profile
-      const currentlySelected = list.find((p) => p.isSelected);
-      if (currentlySelected && currentlySelected.isSelectable) {
-        setSelectedProfileId(currentlySelected.profileId);
+      // Pre-select all currently connected profiles, or the first eligible profile (India prioritized first)
+      const currentlySelectedIds = list
+        .filter((p) => p.isSelected && p.isSelectable !== false)
+        .map((p) => p.profileId);
+      if (currentlySelectedIds.length > 0) {
+        setSelectedProfileIds(currentlySelectedIds);
       } else {
-        const firstIndian = list.find((p) => p.isSelectable);
-        if (firstIndian) {
-          setSelectedProfileId(firstIndian.profileId);
-        }
+        const firstIndia = list.find((p) => p.isSelectable !== false && p.countryCode?.toUpperCase() === 'IN');
+        const firstSelectable = firstIndia || list.find((p) => p.isSelectable !== false);
+        setSelectedProfileIds(firstSelectable ? [firstSelectable.profileId] : []);
       }
     } catch (err: any) {
       setProfilesError(err?.message || 'Failed to load Amazon advertiser profiles. Please click refresh.');
@@ -123,12 +128,12 @@ function ConnectAmazonContent() {
     }
   }, [statusParam, needsRefreshParam]);
 
-  // 3. Initiate OAuth connect
+  // 3. Initiate OAuth connect (defaults to EU for India; supports NA / FE for outside-country accounts)
   const handleConnect = async () => {
     setLoading(true);
     setErrorBanner('');
     try {
-      const res = await connectAmazonAds('EU');
+      const res = await connectAmazonAds(selectedRegion);
       const authUrl = res.data?.authorizationUrl;
       if (authUrl) {
         window.location.href = authUrl;
@@ -141,17 +146,30 @@ function ConnectAmazonContent() {
     }
   };
 
-  // 4. Submit selected profile
+  const toggleProfileSelection = (profileId: string) => {
+    setSelectedProfileIds((prev) =>
+      prev.includes(profileId) ? prev.filter((id) => id !== profileId) : [...prev, profileId]
+    );
+  };
+
+  // 4. Submit selected profile(s)
   const handleSelectProfile = async () => {
-    if (!selectedProfileId) return;
+    if (selectedProfileIds.length === 0) return;
     setSavingSelection(true);
     setProfilesError('');
     try {
-      await selectAmazonAccount(selectedProfileId);
+      if (selectedProfileIds.length === 1) {
+        await selectAmazonAccount(selectedProfileIds[0]);
+      } else {
+        await selectAmazonAccounts(selectedProfileIds);
+      }
+      if (activeAccountCtx?.refreshAccounts) {
+        await activeAccountCtx.refreshAccounts();
+      }
       // Navigate to campaigns on successful profile selection
       router.push('/campaigns');
     } catch (err: any) {
-      setProfilesError(err?.message || 'Failed to link selected profile. Please try again.');
+      setProfilesError(err?.message || 'Failed to link selected profiles. Please try again.');
       setSavingSelection(false);
     }
   };
@@ -161,10 +179,13 @@ function ConnectAmazonContent() {
     setDisconnecting(true);
     try {
       await disconnectAmazonAds();
+      if (activeAccountCtx?.refreshAccounts) {
+        await activeAccountCtx.refreshAccounts();
+      }
       setShowDisconnectModal(false);
       setConnectionStatus(null);
       setProfiles([]);
-      setSelectedProfileId('');
+      setSelectedProfileIds([]);
       // Clean query params if any
       router.replace('/connect-amazon');
       await loadStatus();
@@ -209,8 +230,8 @@ function ConnectAmazonContent() {
               Select Your Amazon Advertising Profile
             </h2>
             <p className="text-sm text-slate-500 max-w-lg mx-auto">
-              Your Amazon account is connected. Choose the advertiser profile you want to manage in Netuads.
-              Only <strong>India (IN)</strong> profiles are eligible.
+              Your Amazon account is connected. Choose the advertiser profile you want to manage in NetuAdvertise.
+              Defaults to <strong>India (IN / INR)</strong>, or select another marketplace to use its local currency and data.
             </p>
           </div>
 
@@ -243,25 +264,48 @@ function ConnectAmazonContent() {
             </div>
           ) : (
             <div className="space-y-4 mb-8">
-              <div className="flex items-center justify-between text-xs text-slate-500 px-1">
-                <span>Available Profiles ({profiles.length})</span>
-                <button
-                  onClick={() => loadProfiles(true)}
-                  className="text-primary hover:underline flex items-center gap-1 font-medium"
-                >
-                  <RefreshCw className="w-3 h-3" /> Refresh
-                </button>
+              <div className="flex items-center justify-between text-xs text-slate-500 px-1 gap-2 flex-wrap">
+                <span>
+                  Available Profiles ({profiles.length}) &bull; {selectedProfileIds.length} selected
+                </span>
+                <div className="flex items-center gap-3">
+                  {profiles.filter((p) => p.isSelectable !== false).length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const selectable = profiles
+                          .filter((p) => p.isSelectable !== false)
+                          .map((p) => p.profileId);
+                        setSelectedProfileIds((prev) =>
+                          prev.length === selectable.length ? [selectable[0]] : selectable
+                        );
+                      }}
+                      className="text-primary hover:underline font-medium cursor-pointer"
+                    >
+                      {selectedProfileIds.length === profiles.filter((p) => p.isSelectable !== false).length
+                        ? 'Select primary only'
+                        : 'Select all profiles'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => loadProfiles(true)}
+                    className="text-primary hover:underline flex items-center gap-1 font-medium cursor-pointer"
+                  >
+                    <RefreshCw className="w-3 h-3" /> Refresh
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-3">
                 {profiles.map((p) => {
                   const isSelectable = p.isSelectable;
-                  const isChecked = selectedProfileId === p.profileId;
+                  const isChecked = selectedProfileIds.includes(p.profileId);
 
                   return (
                     <div
                       key={p.profileId}
-                      onClick={() => isSelectable && setSelectedProfileId(p.profileId)}
+                      onClick={() => isSelectable && toggleProfileSelection(p.profileId)}
                       className={`p-4 border rounded-lg transition-all flex items-start gap-4 ${
                         !isSelectable
                           ? 'bg-slate-50/60 border-slate-200 opacity-60 cursor-not-allowed'
@@ -271,13 +315,13 @@ function ConnectAmazonContent() {
                       }`}
                     >
                       <input
-                        type="radio"
+                        type="checkbox"
                         name="amazon-profile"
                         value={p.profileId}
                         checked={isChecked}
                         disabled={!isSelectable}
-                        onChange={() => setSelectedProfileId(p.profileId)}
-                        className="mt-1 h-4 w-4 text-primary focus:ring-primary border-slate-300"
+                        onChange={() => {}}
+                        className="mt-1 h-4 w-4 rounded text-primary focus:ring-primary border-slate-300"
                       />
 
                       <div className="flex-1 min-w-0">
@@ -285,13 +329,17 @@ function ConnectAmazonContent() {
                           <span className="font-semibold text-slate-900 truncate">
                             {p.accountName}
                           </span>
-                          {isSelectable ? (
+                          {p.countryCode?.toUpperCase() === 'IN' ? (
                             <span className="text-[11px] font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded border border-emerald-200">
-                              Eligible (India)
+                              India (Default)
+                            </span>
+                          ) : isSelectable ? (
+                            <span className="text-[11px] font-semibold px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded border border-indigo-200">
+                              {p.countryCode} &middot; {p.currencyCode}
                             </span>
                           ) : (
                             <span className="text-[11px] font-medium px-2 py-0.5 bg-slate-200 text-slate-600 rounded">
-                              Non-India ({p.countryCode})
+                              Unavailable ({p.countryCode})
                             </span>
                           )}
                         </div>
@@ -327,17 +375,18 @@ function ConnectAmazonContent() {
               <div className="pt-2">
                 <button
                   onClick={handleSelectProfile}
-                  disabled={!selectedProfileId || savingSelection}
+                  disabled={selectedProfileIds.length === 0 || savingSelection}
                   className="w-full py-3 bg-primary text-white font-bold rounded-md hover:bg-indigo-600 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 text-sm shadow-xs cursor-pointer"
                 >
                   {savingSelection ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" />
-                      Connecting Profile...
+                      Connecting {selectedProfileIds.length > 1 ? `${selectedProfileIds.length} Profiles` : 'Profile'}...
                     </>
                   ) : (
                     <>
                       Confirm &amp; Proceed to Dashboard
+                      {selectedProfileIds.length > 1 ? ` (${selectedProfileIds.length} profiles)` : ''}
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -367,21 +416,27 @@ function ConnectAmazonContent() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 mt-1">
-                      Region: {connectionStatus.region} (India) &bull; Profile ID: {connectionStatus.selectedProfileId || 'None'}
+                      Region: {connectionStatus.region || 'EU'} &bull; Profile ID: {connectionStatus.selectedProfileId || 'None'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    onClick={() => router.push('/connect-amazon?status=success')}
+                    className="px-3 py-1.5 border border-border-dim bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add / Manage Profiles
+                  </button>
                   <button
                     onClick={() => router.push('/campaigns')}
-                    className="px-3 py-1.5 bg-primary text-white text-xs font-semibold rounded-md hover:bg-indigo-600 transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 bg-primary text-white text-xs font-semibold rounded-md hover:bg-indigo-600 transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     Go to Campaigns <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setShowDisconnectModal(true)}
-                    className="px-3 py-1.5 border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5"
+                    className="px-3 py-1.5 border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> Disconnect
                   </button>
@@ -402,15 +457,32 @@ function ConnectAmazonContent() {
                 Connect Amazon Advertising Account
               </h2>
               <p className="text-sm text-slate-500 leading-relaxed max-w-lg mx-auto">
-                Authorize Netuads via Login with Amazon (LWA) to manage your Amazon Sponsored Products campaigns,
-                budgets, and real-time bid recommendations for India (INR ₹).
+                Authorize NetuAdvertise via Login with Amazon (LWA) to manage your Amazon Sponsored Products campaigns,
+                budgets, and real-time bid recommendations (defaults to India IN / INR ₹, with support for international marketplaces).
               </p>
+            </div>
+
+            {/* Region selector (defaults to EU / India) */}
+            <div className="mb-5">
+              <label htmlFor="amazon-region-select" className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                Amazon Ads Region
+              </label>
+              <select
+                id="amazon-region-select"
+                value={selectedRegion}
+                onChange={(e) => setSelectedRegion(e.target.value as 'EU' | 'NA' | 'FE')}
+                className="w-full px-3 py-2 text-sm bg-white border border-border-dim rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary/30"
+              >
+                <option value="EU">India &amp; Europe — EU (Default · IN, UK, DE, FR, IT, ES, AE)</option>
+                <option value="NA">North America — NA (US, CA, MX, BR)</option>
+                <option value="FE">Far East — FE (JP, AU, SG)</option>
+              </select>
             </div>
 
             {/* Truthful Permission Scope Bullets */}
             <div className="space-y-4 mb-8 bg-slate-50 p-5 rounded-lg border border-border-dim">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-                Authorization Scope (India &bull; EU Region)
+                Authorization Scope ({selectedRegion} Region)
               </div>
               <div className="flex items-start gap-3 text-sm text-slate-700">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />

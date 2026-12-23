@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/marketing/ThemeToggle';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import {
   SlidersHorizontal,
   Target,
@@ -247,13 +248,8 @@ export default function FeaturesPage() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="size-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
-              <SlidersHorizontal className="size-4" />
-            </div>
-            <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-              Netu<span className="text-indigo-600">ads</span>
-            </span>
+          <Link href="/" className="flex items-center group">
+            <BrandLogo size="md" />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -606,11 +602,8 @@ export default function FeaturesPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
             {/* Column 1: Brand Info */}
             <div className="flex flex-col gap-3 col-span-2 md:col-span-1">
-              <div className="flex items-center gap-2 font-mono text-base font-bold text-slate-900">
-                <div className="size-6 rounded bg-indigo-600 flex items-center justify-center text-white">
-                  <SlidersHorizontal className="size-3.5" />
-                </div>
-                <span>Netuads</span>
+              <div className="flex items-center">
+                <BrandLogo size="sm" />
               </div>
               <p className="text-slate-500 leading-relaxed text-xs">
                 Intelligent Amazon PPC automation platform. Setting the standard for high-precision
@@ -673,16 +666,16 @@ export default function FeaturesPage() {
           {/* Prominent Legal Disclaimer */}
           <div className="pt-8 border-t border-slate-200 flex flex-col gap-3 text-slate-400 text-[11px] leading-relaxed">
             <p>
-              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> Netuads is an
+              <strong className="text-slate-500 font-semibold">Disclaimer:</strong> NetuAdvertise is an
               independent analytics, reporting, and campaign optimization software platform developed
-              for Amazon advertisers and e-commerce sellers. Netuads is not affiliated with,
+              for Amazon advertisers and e-commerce sellers. NetuAdvertise is not affiliated with,
               associated with, authorized by, endorsed by, or in any way officially connected with
               Amazon.com, Inc. or any of its subsidiaries or affiliates. Amazon, Amazon Advertising,
               Sponsored Products, Sponsored Brands, Sponsored Display, and all related names, marks,
               emblems, and images are registered trademarks of Amazon.com, Inc. or its affiliates.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 text-slate-400 font-mono text-[10px]">
-              <span>&copy; {new Date().getFullYear()} Netuads Platform. All rights reserved.</span>
+              <span>&copy; {new Date().getFullYear()} NetuAdvertise Platform. All rights reserved.</span>
               <span>Algorithmic Precision for High-Growth Amazon Sellers</span>
             </div>
           </div>

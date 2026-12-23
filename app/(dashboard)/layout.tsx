@@ -4,14 +4,50 @@ import { clearTokens } from '@/lib/auth';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
-  Target, Settings, LogOut, ChevronDown, Sparkles, SlidersHorizontal, Menu, X
+  Target, Settings, LogOut, ChevronDown, Sparkles, SlidersHorizontal, Menu, X,
+  Search, CheckCircle2, Star, Plus
 } from 'lucide-react';
 import { useActiveAccount } from '@/lib/useActiveAccount';
 import { getRecommendationsSummary } from '@/lib/recommendations-api';
-import React, { useState, useEffect } from 'react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
+import React, { useState, useEffect, useRef } from 'react';
+
+const MY_LIST_STORAGE_KEY = 'netuads_my_profile_list';
 
 function AccountSwitcher() {
   const { accounts, account, setActiveAccountId, loading } = useActiveAccount();
+  const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<'all' | 'my_list'>('all');
+  const [search, setSearch] = useState('');
+  const [pinnedIds, setPinnedIds] = useState<number[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const saved = localStorage.getItem(MY_LIST_STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
 
   if (loading) {
     return <span className="text-xs font-mono text-slate-400">Loading account...</span>;
@@ -36,44 +72,187 @@ function AccountSwitcher() {
     }
   }
 
-  // Count names to detect collision for appending profile_id suffix
-  const nameCounts: Record<string, number> = {};
-  uniqueAccounts.forEach((a) => {
-    const rawName = a.amazon_account_name || a.account_name || 'Amazon Account';
-    nameCounts[rawName] = (nameCounts[rawName] || 0) + 1;
-  });
-
-  const formatAccountLabel = (a: (typeof accounts)[0]) => {
-    const name = a.amazon_account_name || a.account_name || 'Amazon Account';
-    const hasCollision = (nameCounts[name] || 0) > 1 && Boolean(a.profile_id);
-    const suffix = hasCollision && a.profile_id ? ` (${a.profile_id.slice(-4)})` : '';
-    const mp = (a.marketplace || 'IN').toUpperCase();
-    return `${name}${suffix} · ${mp} · INR`;
+  const MARKETPLACE_CURRENCY: Record<string, string> = {
+    IN: 'INR',
+    US: 'USD',
+    UK: 'GBP',
+    GB: 'GBP',
+    DE: 'EUR',
+    FR: 'EUR',
+    IT: 'EUR',
+    ES: 'EUR',
+    NL: 'EUR',
+    BE: 'EUR',
+    CA: 'CAD',
+    MX: 'MXN',
+    BR: 'BRL',
+    AE: 'AED',
+    SA: 'SAR',
+    AU: 'AUD',
+    JP: 'JPY',
+    SG: 'SGD',
   };
 
-  if (uniqueAccounts.length === 1) {
-    const acc = uniqueAccounts[0];
-    return (
-      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-border-dim font-mono text-xs text-text-main font-medium">
-        <span>{formatAccountLabel(acc)}</span>
-      </div>
-    );
-  }
+  const activeAcc = account ?? uniqueAccounts[0];
+  const activeMp = (activeAcc?.marketplace || 'IN').toUpperCase();
+  const activeName = activeAcc?.amazon_account_name || activeAcc?.account_name || 'Amazon Account';
+
+  const togglePin = (e: React.MouseEvent, accId: number) => {
+    e.stopPropagation();
+    setPinnedIds((prev) => {
+      const next = prev.includes(accId) ? prev.filter((x) => x !== accId) : [...prev, accId];
+      try {
+        localStorage.setItem(MY_LIST_STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const q = search.trim().toLowerCase();
+  const filteredAccounts = uniqueAccounts.filter((a) => {
+    if (tab === 'my_list' && !pinnedIds.includes(a.id)) return false;
+    if (!q) return true;
+    const name = (a.amazon_account_name || a.account_name || '').toLowerCase();
+    const mp = (a.marketplace || 'IN').toLowerCase();
+    const pid = (a.profile_id || '').toLowerCase();
+    const curr = (MARKETPLACE_CURRENCY[mp.toUpperCase()] || 'INR').toLowerCase();
+    return name.includes(q) || mp.includes(q) || pid.includes(q) || curr.includes(q);
+  });
 
   return (
-    <div className="relative inline-flex items-center">
-      <select
-        value={account?.id ?? uniqueAccounts[0]?.id}
-        onChange={(e) => setActiveAccountId(Number(e.target.value))}
-        className="text-xs font-mono font-medium pl-2.5 pr-6 py-1 bg-slate-100 hover:bg-slate-200 border border-border-dim rounded-md text-text-main outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none transition-colors"
+    <div ref={containerRef} className="relative inline-flex items-center">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200/80 border border-border-dim font-mono text-xs text-slate-900 font-semibold transition-colors cursor-pointer"
       >
-        {uniqueAccounts.map((a) => (
-          <option key={a.id} value={a.id}>
-            {formatAccountLabel(a)}
-          </option>
-        ))}
-      </select>
-      <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <span className="text-slate-500 font-bold">{activeMp}</span>
+        <span className="text-slate-300">|</span>
+        <span className="max-w-[140px] sm:max-w-[200px] truncate">{activeName}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+
+      {open && (
+        <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white border border-border-dim rounded-lg shadow-xl z-50 overflow-hidden">
+          {/* Tabs: All profiles | My List */}
+          <div className="p-2 border-b border-border-dim bg-slate-50">
+            <div className="grid grid-cols-2 gap-1 p-0.5 bg-slate-200/70 rounded-md text-xs font-medium">
+              <button
+                type="button"
+                onClick={() => setTab('all')}
+                className={`py-1.5 rounded text-center transition-colors cursor-pointer ${
+                  tab === 'all' ? 'bg-white text-slate-900 shadow-2xs font-semibold' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                All profiles ({uniqueAccounts.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('my_list')}
+                className={`py-1.5 rounded text-center transition-colors cursor-pointer ${
+                  tab === 'my_list' ? 'bg-white text-slate-900 shadow-2xs font-semibold' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                My List ({pinnedIds.filter((id) => uniqueAccounts.some((a) => a.id === id)).length})
+              </button>
+            </div>
+
+            {/* Search profile */}
+            <div className="relative mt-2">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search profile..."
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-border-dim rounded-md text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-primary"
+                autoFocus
+              />
+            </div>
+          </div>
+
+          {/* Profiles list */}
+          <div className="max-h-64 overflow-y-auto divide-y divide-border-dim/60">
+            {filteredAccounts.length === 0 ? (
+              <div className="px-4 py-6 text-center text-xs text-slate-500">
+                {tab === 'my_list' && !q
+                  ? 'Star any profile to pin it to My List.'
+                  : 'No matching Amazon profiles found.'}
+              </div>
+            ) : (
+              filteredAccounts.map((acc) => {
+                const mp = (acc.marketplace || 'IN').toUpperCase();
+                const curr = MARKETPLACE_CURRENCY[mp] || 'INR';
+                const name = acc.amazon_account_name || acc.account_name || 'Amazon Account';
+                const isSelected = acc.id === activeAcc?.id;
+                const isPinned = pinnedIds.includes(acc.id);
+
+                return (
+                  <div
+                    key={acc.id}
+                    onClick={() => {
+                      setActiveAccountId(acc.id);
+                      setOpen(false);
+                    }}
+                    className={`px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                      isSelected ? 'bg-primary/5' : 'hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <span>{curr}</span>
+                        {acc.profile_id && (
+                          <>
+                            <span>&middot;</span>
+                            <span className="truncate">{acc.profile_id}</span>
+                          </>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5 mt-0.5 text-xs font-mono font-semibold text-slate-900">
+                        <span className="px-1.5 py-0.2 bg-slate-100 border border-slate-200 rounded text-[10px] text-slate-700 shrink-0">
+                          {mp}
+                        </span>
+                        <span className="text-slate-300">|</span>
+                        <span className="truncate">{name}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={(e) => togglePin(e, acc.id)}
+                        title={isPinned ? 'Remove from My List' : 'Pin to My List'}
+                        className={`p-1 rounded hover:bg-slate-200/70 transition-colors cursor-pointer ${
+                          isPinned ? 'text-amber-500' : 'text-slate-300 hover:text-slate-500'
+                        }`}
+                      >
+                        <Star className={`w-3.5 h-3.5 ${isPinned ? 'fill-amber-400' : ''}`} />
+                      </button>
+                      {isSelected && (
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Add / Connect More Profiles */}
+          <div className="p-2 border-t border-border-dim bg-slate-50 flex items-center justify-between gap-2">
+            <Link
+              href="/connect-amazon"
+              onClick={() => setOpen(false)}
+              className="w-full px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/5 rounded flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Add / Connect Amazon Profiles
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -143,18 +322,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-14 flex items-center justify-between px-6 border-b border-border-dim">
+        <div className="h-14 flex items-center justify-between px-4 border-b border-border-dim">
           <Link
             href="/"
-            className="flex items-center gap-2.5 group cursor-pointer"
+            className="flex items-center group cursor-pointer min-w-0"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <div className="size-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
-              <SlidersHorizontal className="size-3.5" />
-            </div>
-            <span className="font-mono font-bold tracking-tight text-lg text-slate-900 group-hover:text-primary transition-colors">
-              Netu<span className="text-primary">ads</span>
-            </span>
+            <BrandLogo size="md" />
           </Link>
           <button
             type="button"

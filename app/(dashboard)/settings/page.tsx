@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { apiClient, getAmazonStatus, disconnectAmazonAds, AmazonStatusData } from '@/lib/api-client';
+import { useOptionalActiveAccount } from '@/lib/useActiveAccount';
 import { clearTokens } from '@/lib/auth';
 import { useRouter } from 'next/navigation';
 import {
@@ -30,6 +31,7 @@ interface AdsAccountItem {
 
 export default function Settings() {
   const router = useRouter();
+  const activeAccountCtx = useOptionalActiveAccount();
   const [accounts, setAccounts] = useState<AdsAccountItem[]>([]);
   const [amazonStatus, setAmazonStatus] = useState<AmazonStatusData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -76,7 +78,7 @@ export default function Settings() {
     try {
       await disconnectAmazonAds(disconnectingProfileId);
       setDisconnectModalOpen(false);
-      await loadData();
+      await Promise.all([loadData(), activeAccountCtx?.refreshAccounts?.()]);
     } catch (err: any) {
       setError(err?.message || 'Failed to disconnect Amazon Ads account');
     } finally {
@@ -212,7 +214,7 @@ export default function Settings() {
             <h2 className="text-base sm:text-lg font-semibold">Delete Account</h2>
           </div>
           <p className="text-xs text-rose-700 mt-1">
-            Permanently delete your Netuads account and all associated data.
+            Permanently delete your NetuAdvertise account and all associated data.
           </p>
         </div>
 
@@ -280,7 +282,7 @@ export default function Settings() {
             </p>
 
             <div className="bg-slate-50 border border-border-dim rounded-md p-3 text-xs text-slate-500 mb-6 space-y-1">
-              <p>&bull; No campaign or bid metrics will be deleted from your Netuads history.</p>
+              <p>&bull; No campaign or bid metrics will be deleted from your NetuAdvertise history.</p>
               <p>&bull; Live campaigns running on Amazon are unaffected.</p>
               <p>&bull; Automated synchronization will remain paused until you reconnect.</p>
             </div>

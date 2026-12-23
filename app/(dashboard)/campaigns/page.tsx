@@ -141,7 +141,7 @@ function CampaignsPageContent() {
           </div>
           <h2 className="text-lg font-bold text-slate-900 mb-2">Connect Your Amazon Ads Account</h2>
           <p className="text-xs text-slate-500 mb-6 leading-relaxed">
-            Link your Amazon India (Amazon.in) advertising account via Login with Amazon to monitor campaigns, manage bids, and analyze performance with real data.
+            Link your Amazon advertising account (defaults to India IN / INR, and supports all global marketplaces) via Login with Amazon to monitor campaigns, manage bids, and analyze performance with real data.
           </p>
           <Link
             href="/connect-amazon"

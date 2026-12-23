@@ -746,6 +746,18 @@ export async function selectAmazonAccount(profileId: string): Promise<ApiRespons
   });
 }
 
+export async function selectAmazonAccounts(
+  profileIds: string[]
+): Promise<ApiResponse<AmazonProfileItem & { profiles?: AmazonProfileItem[]; count?: number }>> {
+  return apiClient<ApiResponse<AmazonProfileItem & { profiles?: AmazonProfileItem[]; count?: number }>>(
+    '/amazon-ads/accounts/select',
+    {
+      method: 'POST',
+      body: JSON.stringify({ profileIds }),
+    }
+  );
+}
+
 export async function getAmazonStatus(): Promise<ApiResponse<AmazonStatusData>> {
   return apiClient<ApiResponse<AmazonStatusData>>('/amazon-ads/status');
 }

@@ -8,12 +8,10 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatCurrency(
   val: number | null | undefined,
-  _currency: string = "INR",
-  _locale: string = "en-IN"
+  currency: string = "INR",
+  locale: string = "en-IN"
 ): string {
-  void _currency;
-  void _locale;
-  return money(val);
+  return money(val, currency, locale);
 }
 
 export function formatPct(val: number | null | undefined): string {

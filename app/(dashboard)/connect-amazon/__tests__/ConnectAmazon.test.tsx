@@ -18,6 +18,18 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => mockSearchParams,
 }));
 
+// Mock useActiveAccount optional hook
+const mockRefreshAccounts = vi.fn().mockResolvedValue(undefined);
+vi.mock('@/lib/useActiveAccount', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/useActiveAccount')>();
+  return {
+    ...actual,
+    useOptionalActiveAccount: () => ({
+      refreshAccounts: mockRefreshAccounts,
+    }),
+  };
+});
+
 // Mock API client
 vi.mock('@/lib/api-client', async (importOriginal) => {
   const actual = await importOriginal<typeof apiClient>();
@@ -26,6 +38,7 @@ vi.mock('@/lib/api-client', async (importOriginal) => {
     connectAmazonAds: vi.fn(),
     getAmazonAccounts: vi.fn(),
     selectAmazonAccount: vi.fn(),
+    selectAmazonAccounts: vi.fn(),
     getAmazonStatus: vi.fn(),
     disconnectAmazonAds: vi.fn(),
     apiClient: vi.fn(),
@@ -144,7 +157,7 @@ describe('ConnectAmazon (Phase N2 Frontend)', () => {
             timezone: 'America/Los_Angeles',
             marketplace: 'US',
             isSelected: false,
-            isSelectable: false,
+            isSelectable: true,
           },
         ],
         count: 2,
@@ -175,10 +188,10 @@ describe('ConnectAmazon (Phase N2 Frontend)', () => {
       expect(screen.getByText('NETU TECHNO US Store')).toBeDefined();
     });
 
-    expect(screen.getByText('Eligible (India)')).toBeDefined();
-    expect(screen.getByText('Non-India (US)')).toBeDefined();
+    expect(screen.getByText('India (Default)')).toBeDefined();
+    expect(screen.getByText('US · USD')).toBeDefined();
 
-    // Select Indian profile and submit
+    // Select primary Indian profile (auto-selected by default) and submit
     const submitBtn = screen.getByRole('button', { name: /Confirm & Proceed to Dashboard/i });
     expect(submitBtn).toBeDefined();
     expect(submitBtn.hasAttribute('disabled')).toBe(false);
@@ -187,6 +200,76 @@ describe('ConnectAmazon (Phase N2 Frontend)', () => {
 
     await waitFor(() => {
       expect(apiClient.selectAmazonAccount).toHaveBeenCalledWith('12345678901234');
+      expect(mockRefreshAccounts).toHaveBeenCalledTimes(1);
+      expect(mockPush).toHaveBeenCalledWith('/campaigns');
+    });
+  });
+
+  it('supports selecting multiple Amazon profiles at once for 1 user', async () => {
+    mockSearchParams = new URLSearchParams('status=success');
+
+    vi.mocked(apiClient.getAmazonAccounts).mockResolvedValueOnce({
+      success: true,
+      message: 'Profiles loaded',
+      data: {
+        profiles: [
+          {
+            profileId: '111',
+            accountName: 'IN | TOPLOT',
+            countryCode: 'IN',
+            currencyCode: 'INR',
+            timezone: 'Asia/Kolkata',
+            marketplace: 'IN',
+            isSelected: false,
+            isSelectable: true,
+          },
+          {
+            profileId: '222',
+            accountName: 'IN | Tagdo',
+            countryCode: 'IN',
+            currencyCode: 'INR',
+            timezone: 'Asia/Kolkata',
+            marketplace: 'IN',
+            isSelected: false,
+            isSelectable: true,
+          },
+        ],
+        count: 2,
+      },
+    });
+
+    vi.mocked(apiClient.selectAmazonAccounts).mockResolvedValueOnce({
+      success: true,
+      message: '2 profiles selected successfully',
+      data: {
+        profileId: '111',
+        accountName: 'IN | TOPLOT',
+        countryCode: 'IN',
+        currencyCode: 'INR',
+        timezone: 'Asia/Kolkata',
+        marketplace: 'IN',
+        isSelected: true,
+        isSelectable: true,
+        count: 2,
+      },
+    });
+
+    render(<ConnectAmazon />);
+
+    await waitFor(() => {
+      expect(screen.getByText('IN | TOPLOT')).toBeDefined();
+      expect(screen.getByText('IN | Tagdo')).toBeDefined();
+    });
+
+    const selectAllBtn = screen.getByRole('button', { name: /Select all profiles/i });
+    fireEvent.click(selectAllBtn);
+
+    const submitBtn = screen.getByRole('button', { name: /Confirm & Proceed to Dashboard/i });
+    fireEvent.click(submitBtn);
+
+    await waitFor(() => {
+      expect(apiClient.selectAmazonAccounts).toHaveBeenCalledWith(['111', '222']);
+      expect(mockRefreshAccounts).toHaveBeenCalledTimes(1);
       expect(mockPush).toHaveBeenCalledWith('/campaigns');
     });
   });

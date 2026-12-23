@@ -20,6 +20,7 @@ import type {
   HourlyStatusResponse,
   HourlySummaryResponse,
   HourlyMatrixResponse,
+  MarketplaceRules,
 } from '@/lib/types/campaign';
 import { DateRangePicker, DateRangeState } from '@/components/campaigns/DateRangePicker';
 
@@ -32,23 +33,26 @@ interface HourlyModalProps {
 
 type MetricType = 'sales' | 'orders' | 'spend' | 'clicks' | 'impressions' | 'roas' | 'acos' | 'ctr' | 'cpc';
 
-const METRIC_CONFIG: Record<
+const buildMetricConfig = (
+  rules?: MarketplaceRules
+): Record<
   MetricType,
   { label: string; color: string; format: (v: number | null | undefined) => string }
-> = {
-  sales: { label: 'Sales', color: '#059669', format: (v) => money(v) },
-  orders: { label: 'Orders', color: '#2563eb', format: (v) => num(v) },
-  spend: { label: 'Spend', color: '#e11d48', format: (v) => money(v) },
-  clicks: { label: 'Clicks', color: '#0284c7', format: (v) => num(v) },
-  impressions: { label: 'Impressions', color: '#8b5cf6', format: (v) => num(v) },
+> => ({
+  sales: { label: 'Sales', color: '#059669', format: (v) => money(v, rules) },
+  orders: { label: 'Orders', color: '#2563eb', format: (v) => num(v, rules?.locale) },
+  spend: { label: 'Spend', color: '#e11d48', format: (v) => money(v, rules) },
+  clicks: { label: 'Clicks', color: '#0284c7', format: (v) => num(v, rules?.locale) },
+  impressions: { label: 'Impressions', color: '#8b5cf6', format: (v) => num(v, rules?.locale) },
   roas: { label: 'ROAS', color: '#10b981', format: (v) => ratio(v) },
   acos: { label: 'ACOS', color: '#d97706', format: (v) => pct(v) },
   ctr: { label: 'CTR', color: '#6366f1', format: (v) => pct(v) },
-  cpc: { label: 'CPC', color: '#f43f5e', format: (v) => money(v) },
-};
+  cpc: { label: 'CPC', color: '#f43f5e', format: (v) => money(v, rules) },
+});
 
 export function HourlyModal({ open, onClose, campaignId, campaignName }: HourlyModalProps) {
-  const { account, todayInTz } = useActiveAccount();
+  const { account, rules, todayInTz } = useActiveAccount();
+  const METRIC_CONFIG = useMemo(() => buildMetricConfig(rules), [rules]);
 
   const today = todayInTz();
   const defaultStartDate = useMemo(() => {
@@ -273,13 +277,13 @@ export function HourlyModal({ open, onClose, campaignId, campaignName }: HourlyM
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2">
                   {[
-                    { key: 'impressions', label: 'Impressions', raw: totals.impressions, val: num(totals.impressions) },
-                    { key: 'clicks', label: 'Clicks', raw: totals.clicks, val: num(totals.clicks) },
-                    { key: 'spend', label: 'Spend', raw: totals.spend, val: money(totals.spend) },
-                    { key: 'orders', label: 'Orders', raw: totals.orders, val: num(totals.orders) },
-                    { key: 'sales', label: 'Sales', raw: totals.sales, val: money(totals.sales) },
+                    { key: 'impressions', label: 'Impressions', raw: totals.impressions, val: num(totals.impressions, rules?.locale) },
+                    { key: 'clicks', label: 'Clicks', raw: totals.clicks, val: num(totals.clicks, rules?.locale) },
+                    { key: 'spend', label: 'Spend', raw: totals.spend, val: money(totals.spend, rules) },
+                    { key: 'orders', label: 'Orders', raw: totals.orders, val: num(totals.orders, rules?.locale) },
+                    { key: 'sales', label: 'Sales', raw: totals.sales, val: money(totals.sales, rules) },
                     { key: 'ctr', label: 'CTR', raw: totals.ctr, val: pct(totals.ctr) },
-                    { key: 'cpc', label: 'CPC', raw: totals.cpc, val: money(totals.cpc) },
+                    { key: 'cpc', label: 'CPC', raw: totals.cpc, val: money(totals.cpc, rules) },
                     { key: 'roas', label: 'ROAS', raw: totals.roas, val: ratio(totals.roas) },
                     { key: 'acos', label: 'ACOS', raw: totals.acos, val: pct(totals.acos) },
                   ].map((kpi) => {

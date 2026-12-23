@@ -8,8 +8,15 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
 
 export const metadata: Metadata = {
-  title: 'Netuads',
+  title: 'NetuAdvertise',
   description: 'AI-Powered Amazon Ads Management Platform',
+  icons: {
+    icon: [
+      { url: '/netuadvertise-icon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    shortcut: '/netuadvertise-icon.png',
+    apple: '/netuadvertise-icon.png',
+  },
 }
 
 export default function RootLayout({

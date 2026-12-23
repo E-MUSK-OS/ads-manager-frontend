@@ -37,7 +37,7 @@ describe('BidThresholdModal (Phase 5 / D9)', () => {
 
     expect(screen.getByText('Bid Threshold')).toBeDefined();
     expect(screen.getByText('Test SP Campaign')).toBeDefined();
-    expect(screen.getByText('Saved in Netuads. Not applied to Amazon.')).toBeDefined();
+    expect(screen.getByText('Saved in NetuAdvertise. Not applied to Amazon.')).toBeDefined();
 
     await waitFor(() => {
       expect(apiClient.getCampaignBidThreshold).toHaveBeenCalledWith(42);
@@ -128,7 +128,7 @@ describe('BidThresholdModal (Phase 5 / D9)', () => {
       expect(mockShowToast).toHaveBeenCalledWith(
         expect.objectContaining({
           title: 'Bid thresholds saved',
-          message: 'Saved in Netuads. Not applied to Amazon.',
+          message: 'Saved in NetuAdvertise. Not applied to Amazon.',
         })
       );
       expect(defaultProps.onSuccess).toHaveBeenCalled();

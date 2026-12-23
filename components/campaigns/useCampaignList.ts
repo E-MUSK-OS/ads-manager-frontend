@@ -71,6 +71,7 @@ export function useCampaignList() {
   const { showToast } = useToast();
 
   const autoSyncedAccountsRef = useRef<Set<number>>(new Set());
+  const prevAccountIdRef = useRef<number | null>(account?.id ?? null);
 
   const highlightId = searchParams.get('highlight') ? Number(searchParams.get('highlight')) : null;
   const [highlightedRowId, setHighlightedRowId] = useState<number | null>(highlightId);
@@ -196,6 +197,14 @@ export function useCampaignList() {
     setPage(1);
     setFiltersState((prev) => ({ ...prev, ...partial }));
   }, []);
+
+  useEffect(() => {
+    const nextId = account?.id ?? null;
+    if (prevAccountIdRef.current !== null && nextId !== null && prevAccountIdRef.current !== nextId) {
+      setPage(1);
+    }
+    prevAccountIdRef.current = nextId;
+  }, [account?.id]);
 
   const setDateRange = useCallback((val: DateRangeState | ((prev: DateRangeState) => DateRangeState)) => {
     setPage(1);

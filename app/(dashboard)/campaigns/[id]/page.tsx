@@ -56,7 +56,7 @@ export function CampaignDetailContent({ params }: PageProps) {
   const resolvedParams = typeof (params as any)?.then === 'function' ? use(params as Promise<{ id: string }>) : (params as { id: string });
   const campaignId = Number(resolvedParams.id);
 
-  const { todayInTz } = useActiveAccount();
+  const { rules, todayInTz } = useActiveAccount();
   const { showToast } = useToast();
 
   const tabParam = searchParams.get('tab') as TabKey;
@@ -306,7 +306,7 @@ export function CampaignDetailContent({ params }: PageProps) {
     setConfirmDialog({
       open: true,
       title: 'Confirm Daily Budget Change',
-      description: `Change daily budget from ${money(campaign.daily_budget)} to ${money(quickBudgetValue)}? This update will be submitted to the Amazon Ads API.${warningText}`,
+      description: `Change daily budget from ${money(campaign.daily_budget, rules)} to ${money(quickBudgetValue, rules)}? This update will be submitted to the Amazon Ads API.${warningText}`,
       confirmLabel: 'Update Budget',
       variant: 'primary',
       onConfirm: async () => {
@@ -314,7 +314,7 @@ export function CampaignDetailContent({ params }: PageProps) {
           await patchCampaign(campaign.id, { daily_budget: quickBudgetValue });
           showToast({
             title: 'Budget Updated',
-            message: `Daily budget set to ${money(quickBudgetValue)} on Amazon Ads.`,
+            message: `Daily budget set to ${money(quickBudgetValue, rules)} on Amazon Ads.`,
             type: 'success',
           });
           setQuickEditBudgetOpen(false);
@@ -338,8 +338,9 @@ export function CampaignDetailContent({ params }: PageProps) {
       showToast({ title: 'Invalid Name', message: 'Campaign name cannot be empty', type: 'error' });
       return;
     }
-    if (formBudget < 100) {
-      showToast({ title: 'Invalid Budget', message: 'Minimum daily budget in India is ₹100.00', type: 'error' });
+    const minBudget = rules?.min_budget ?? 100;
+    if (formBudget < minBudget) {
+      showToast({ title: 'Invalid Budget', message: `Minimum daily budget is ${rules.symbol}${minBudget.toFixed(2)}`, type: 'error' });
       return;
     }
     if (!formStartDate) {
@@ -366,7 +367,7 @@ export function CampaignDetailContent({ params }: PageProps) {
     }
     if (formBudget !== campaign.daily_budget) {
       changes.daily_budget = formBudget;
-      changeLines.push(`• Daily Budget: ${money(campaign.daily_budget)} → ${money(formBudget)}`);
+      changeLines.push(`• Daily Budget: ${money(campaign.daily_budget, rules)} → ${money(formBudget, rules)}`);
     }
     if (formStartDate !== campaign.start_date) {
       changes.start_date = formStartDate;
@@ -640,7 +641,7 @@ export function CampaignDetailContent({ params }: PageProps) {
                 ) : (
                   <div className="flex items-center gap-2 mt-0.5">
                     <span className="text-lg font-bold text-slate-900 tabular-nums">
-                      {money(campaign.daily_budget)}
+                      {money(campaign.daily_budget, rules)}
                     </span>
                     {!isArchived && (
                       <button
@@ -769,19 +770,19 @@ export function CampaignDetailContent({ params }: PageProps) {
                           </span>
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium">
-                          {money(ag.default_bid)}
+                          {money(ag.default_bid, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
-                          {num((ag as any).products_count ?? 1)}
+                          {num((ag as any).products_count ?? 1, rules?.locale)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium text-slate-900">
-                          {money(ag.spend)}
+                          {money(ag.spend, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
-                          {num(ag.orders)}
+                          {num(ag.orders, rules?.locale)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium text-emerald-700">
-                          {money(ag.sales)}
+                          {money(ag.sales, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium">
                           {ratio(ag.roas)}
@@ -798,13 +799,13 @@ export function CampaignDetailContent({ params }: PageProps) {
                         Total ({filteredAdGroups.length} Ad Groups)
                       </td>
                       <td className="px-3.5 py-2 text-right font-mono">
-                        {money(adGroupsTotals.spend)}
+                        {money(adGroupsTotals.spend, rules)}
                       </td>
                       <td className="px-3.5 py-2 text-right font-mono">
-                        {num(adGroupsTotals.orders)}
+                        {num(adGroupsTotals.orders, rules?.locale)}
                       </td>
                       <td className="px-3.5 py-2 text-right font-mono text-emerald-700">
-                        {money(adGroupsTotals.sales)}
+                        {money(adGroupsTotals.sales, rules)}
                       </td>
                       <td className="px-3.5 py-2 text-right font-mono">
                         {adGroupsTotals.spend > 0
@@ -886,31 +887,31 @@ export function CampaignDetailContent({ params }: PageProps) {
                           </span>
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium">
-                          {money(plc.base_bid)}
+                          {money(plc.base_bid, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium text-indigo-700">
-                          {money(plc.max_effective_bid)}
+                          {money(plc.max_effective_bid, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
-                          {num(plc.impressions)}
+                          {num(plc.impressions, rules?.locale)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
-                          {num(plc.clicks)}
+                          {num(plc.clicks, rules?.locale)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium text-slate-900">
-                          {money(plc.spend)}
+                          {money(plc.spend, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
-                          {num(plc.orders)}
+                          {num(plc.orders, rules?.locale)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono font-medium text-emerald-700">
-                          {money(plc.sales)}
+                          {money(plc.sales, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
                           {pct(plc.ctr)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
-                          {money(plc.cpc)}
+                          {money(plc.cpc, rules)}
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-mono">
                           {pct(plc.acos)}

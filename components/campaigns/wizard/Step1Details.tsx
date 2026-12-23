@@ -557,7 +557,7 @@ export function Step1Details({
                   <span>Live Max Effective CPC Equation Preview</span>
                 </div>
                 <p className="text-slate-700 leading-relaxed">
-                  Base bid {money(baseBidForCalc)} + {topPctForCalc}% Top of Search +{' '}
+                  Base bid {money(baseBidForCalc, rules)} + {topPctForCalc}% Top of Search +{' '}
                   {strategyForCalc === 'UP_AND_DOWN'
                     ? 'Dynamic Up & Down (2.0x)'
                     : strategyForCalc === 'FIXED'
@@ -565,7 +565,7 @@ export function Step1Details({
                     : 'Dynamic Down Only (1.0x)'}{' '}
                   ={' '}
                   <span className="font-bold text-slate-900 bg-white px-1.5 py-0.5 rounded border border-indigo-200">
-                    Max auction bid {money(maxAuctionBid)}
+                    Max auction bid {money(maxAuctionBid, rules)}
                   </span>
                 </p>
               </div>

@@ -15,24 +15,105 @@ const INR_WHOLE_FORMATTER = new Intl.NumberFormat("en-IN", {
 
 const IN_NUM_FORMATTER = new Intl.NumberFormat("en-IN");
 
-export function money(
-  value: number | null | undefined,
-  _currencyOrRules?: string | unknown,
-  _locale?: string
-): string {
-  void _currencyOrRules;
-  void _locale;
-  if (value === null || value === undefined || Number.isNaN(Number(value))) {
-    return "—";
+const CURRENCY_LOCALES: Record<string, string> = {
+  INR: "en-IN",
+  USD: "en-US",
+  GBP: "en-GB",
+  EUR: "de-DE",
+  CAD: "en-CA",
+  MXN: "es-MX",
+  BRL: "pt-BR",
+  AED: "en-AE",
+  SAR: "ar-SA",
+  AUD: "en-AU",
+  JPY: "ja-JP",
+  SGD: "en-SG",
+};
+
+const FORMATTER_CACHE = new Map<string, Intl.NumberFormat>();
+
+function getCurrencyFormatter(
+  currency: string,
+  locale: string,
+  fractionDigits: number
+): Intl.NumberFormat {
+  const key = `${locale}|${currency}|${fractionDigits}`;
+  let fmt = FORMATTER_CACHE.get(key);
+  if (!fmt) {
+    try {
+      fmt = new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency,
+        minimumFractionDigits: fractionDigits,
+        maximumFractionDigits: fractionDigits,
+      });
+    } catch {
+      fmt = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: fractionDigits,
+        maximumFractionDigits: fractionDigits,
+      });
+    }
+    FORMATTER_CACHE.set(key, fmt);
   }
-  return INR_FORMATTER.format(Number(value));
+  return fmt;
 }
 
-export function moneyWhole(value: number | null | undefined): string {
+function resolveCurrencyOptions(
+  currencyOrRules?: string | unknown,
+  locale?: string
+): { currency: string; locale: string } {
+  let curr = "INR";
+  let loc = locale;
+
+  if (typeof currencyOrRules === "string" && currencyOrRules.trim()) {
+    curr = currencyOrRules.trim().toUpperCase();
+  } else if (currencyOrRules && typeof currencyOrRules === "object") {
+    const obj = currencyOrRules as { currency?: string; currency_code?: string; locale?: string };
+    const candidate = obj.currency || obj.currency_code;
+    if (typeof candidate === "string" && candidate.trim()) {
+      curr = candidate.trim().toUpperCase();
+    }
+    if (!loc && typeof obj.locale === "string" && obj.locale.trim()) {
+      loc = obj.locale.trim();
+    }
+  }
+
+  return {
+    currency: curr,
+    locale: loc || CURRENCY_LOCALES[curr] || "en-IN",
+  };
+}
+
+export function money(
+  value: number | null | undefined,
+  currencyOrRules?: string | unknown,
+  locale?: string
+): string {
   if (value === null || value === undefined || Number.isNaN(Number(value))) {
     return "—";
   }
-  return INR_WHOLE_FORMATTER.format(Math.round(Number(value)));
+  const { currency, locale: resolvedLocale } = resolveCurrencyOptions(currencyOrRules, locale);
+  if (currency === "INR" && resolvedLocale === "en-IN") {
+    return INR_FORMATTER.format(Number(value));
+  }
+  return getCurrencyFormatter(currency, resolvedLocale, 2).format(Number(value));
+}
+
+export function moneyWhole(
+  value: number | null | undefined,
+  currencyOrRules?: string | unknown,
+  locale?: string
+): string {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) {
+    return "—";
+  }
+  const { currency, locale: resolvedLocale } = resolveCurrencyOptions(currencyOrRules, locale);
+  if (currency === "INR" && resolvedLocale === "en-IN") {
+    return INR_WHOLE_FORMATTER.format(Math.round(Number(value)));
+  }
+  return getCurrencyFormatter(currency, resolvedLocale, 0).format(Math.round(Number(value)));
 }
 
 export function compactMoney(
@@ -42,36 +123,51 @@ export function compactMoney(
   if (value === null || value === undefined || Number.isNaN(Number(value))) {
     return "—";
   }
-  const rawSymbol = symbol;
-  if (process.env.NODE_ENV !== "production" && (rawSymbol === "$" || rawSymbol === "USD")) {
-    console.warn("Non-INR currency symbol passed; displaying ₹ instead. Fix the caller.");
-  }
-  const cleanSymbol =
-    !symbol || symbol === "$" || symbol === "USD" ? "₹" : symbol;
+  const cleanSymbol = symbol || "₹";
   const n = Number(value);
   const abs = Math.abs(n);
   const sign = n < 0 ? "-" : "";
-  if (abs >= 1_00_00_000) {
-    return `${sign}${cleanSymbol}${(abs / 1_00_00_000).toFixed(2)}Cr`;
+
+  if (cleanSymbol === "₹") {
+    if (abs >= 1_00_00_000) {
+      return `${sign}${cleanSymbol}${(abs / 1_00_00_000).toFixed(2)}Cr`;
+    }
+    if (abs >= 1_00_000) {
+      return `${sign}${cleanSymbol}${(abs / 1_00_000).toFixed(2)}L`;
+    }
+    if (abs >= 1_000) {
+      return `${sign}${cleanSymbol}${(abs / 1_000).toFixed(1)}K`;
+    }
+    return INR_FORMATTER.format(n);
   }
-  if (abs >= 1_00_000) {
-    return `${sign}${cleanSymbol}${(abs / 1_00_000).toFixed(2)}L`;
+
+  if (abs >= 1_000_000_000) {
+    return `${sign}${cleanSymbol}${(abs / 1_000_000_000).toFixed(2)}B`;
+  }
+  if (abs >= 1_000_000) {
+    return `${sign}${cleanSymbol}${(abs / 1_000_000).toFixed(2)}M`;
   }
   if (abs >= 1_000) {
     return `${sign}${cleanSymbol}${(abs / 1_000).toFixed(1)}K`;
   }
-  return INR_FORMATTER.format(n);
+  return `${sign}${cleanSymbol}${abs.toFixed(2)}`;
 }
 
 export function num(
   value: number | null | undefined,
-  _locale: string = "en-IN"
+  locale: string = "en-IN"
 ): string {
-  void _locale;
   if (value === null || value === undefined || Number.isNaN(Number(value))) {
     return "—";
   }
-  return IN_NUM_FORMATTER.format(Math.round(Number(value)));
+  if (locale === "en-IN") {
+    return IN_NUM_FORMATTER.format(Math.round(Number(value)));
+  }
+  try {
+    return new Intl.NumberFormat(locale).format(Math.round(Number(value)));
+  } catch {
+    return IN_NUM_FORMATTER.format(Math.round(Number(value)));
+  }
 }
 
 export function pct(

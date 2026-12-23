@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { setTokens } from '@/lib/auth';
 import { apiClient } from '@/lib/api-client';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import {
-  SlidersHorizontal,
   Eye,
   EyeOff,
   Mail,
@@ -83,13 +83,8 @@ export default function LoginPage() {
           TOP NAV / BRAND IDENTIFIER
           ========================================================================= */}
       <header className="max-w-5xl w-full mx-auto flex items-center justify-between py-2 mb-4 sm:mb-6">
-        <Link href="/" className="inline-flex items-center gap-2.5 group">
-          <div className="size-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
-            <SlidersHorizontal className="size-4" />
-          </div>
-          <span className="font-mono text-lg font-bold tracking-tight text-slate-900">
-            Netu<span className="text-indigo-600">ads</span>
-          </span>
+        <Link href="/" className="inline-flex items-center group">
+          <BrandLogo size="md" />
         </Link>
       </header>
 
@@ -167,7 +162,7 @@ export default function LoginPage() {
               Welcome back
             </h1>
             <p className="text-sm text-slate-500 mt-1">
-              Sign in to your Netuads account to access your command center.
+              Sign in to your NetuAdvertise account to access your command center.
             </p>
           </div>
 

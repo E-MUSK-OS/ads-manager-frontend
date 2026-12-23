@@ -45,12 +45,7 @@ export function MoneyInput({
   'aria-label': ariaLabel,
   helperText,
 }: MoneyInputProps) {
-  // Normalize any non-Indian currency signs ($ or USD) to ₹
-  const rawSymbol = currencySymbol || symbol || '₹';
-  if (process.env.NODE_ENV !== "production" && (rawSymbol === "$" || rawSymbol === "USD")) {
-    console.warn("Non-INR currency symbol passed; displaying ₹ instead. Fix the caller.");
-  }
-  const displaySymbol = rawSymbol === '$' || rawSymbol === 'USD' ? '₹' : rawSymbol;
+  const displaySymbol = currencySymbol || symbol || '₹';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;

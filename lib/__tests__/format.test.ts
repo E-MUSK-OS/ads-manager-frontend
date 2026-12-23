@@ -56,4 +56,11 @@ describe('Site-Wide Indian Currency & Number Formatter (lib/format.ts)', () => {
     expect(pct(25.456)).toBe('25.46%');
     expect(ratio(4.25)).toBe('4.25x');
   });
+
+  it('defaults to INR/en-IN while honoring outside-country currency rules when provided', () => {
+    expect(money(250, { currency: 'USD', locale: 'en-US' })).toBe('$250.00');
+    expect(money(250, { currency: 'GBP', locale: 'en-GB' })).toBe('£250.00');
+    expect(compactMoney(1500000, '$')).toBe('$1.50M');
+    expect(compactMoney(150000, '₹')).toBe('₹1.50L');
+  });
 });

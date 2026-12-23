@@ -20,6 +20,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { money, pct, ratio, num } from '@/lib/format';
+import { useOptionalActiveAccount } from '@/lib/useActiveAccount';
 import { calculateMaxEffectiveBid, type BiddingStrategy } from './wizard/helpers';
 import { ColumnChooser, DEFAULT_VISIBLE_COLUMNS, ColumnKey } from './ColumnChooser';
 import { RowMenu } from './RowMenu';
@@ -99,6 +100,10 @@ export function CampaignTable({
   onBidThreshold,
 }: CampaignTableProps) {
   const router = useRouter();
+  const activeAccountCtx = useOptionalActiveAccount();
+  const rules = activeAccountCtx?.rules;
+  const currSymbol = rules?.symbol || '₹';
+  const minBudget = rules?.min_budget ?? 100;
 
   // Search input state (debounced)
   const [searchInput, setSearchInput] = useState(filters.search || '');
@@ -251,8 +256,8 @@ export function CampaignTable({
   };
 
   const handleSaveBudget = async (c: CampaignItem) => {
-    if (editingBudgetVal < 100) {
-      setEditingBudgetErr('Daily budget must be at least ₹100.00');
+    if (editingBudgetVal < minBudget) {
+      setEditingBudgetErr(`Daily budget must be at least ${currSymbol}${minBudget.toFixed(2)}`);
       return;
     }
     setEditingBudgetErr(null);
@@ -478,7 +483,7 @@ export function CampaignTable({
                       onClick={() => handleHeaderSort('daily_budget')}
                       className="hover:text-slate-800"
                     >
-                      Daily Budget (₹)
+                      Daily Budget ({currSymbol})
                     </button>
                     {sortField === 'daily_budget' && (
                       <span className="text-primary">{sortDir === 'asc' ? '↑' : '↓'}</span>
@@ -542,13 +547,13 @@ export function CampaignTable({
                     onClick={() => handleHeaderSort('spend')}
                     className="hover:text-slate-800"
                   >
-                    Spend (₹) {sortField === 'spend' && (sortDir === 'asc' ? '↑' : '↓')}
+                    Spend ({currSymbol}) {sortField === 'spend' && (sortDir === 'asc' ? '↑' : '↓')}
                   </button>
                 </th>
               )}
 
               {visibleColumns.includes('cpc') && (
-                <th className="py-2.5 px-3 min-w-[85px] text-right">CPC (₹)</th>
+                <th className="py-2.5 px-3 min-w-[85px] text-right">CPC ({currSymbol})</th>
               )}
 
               {visibleColumns.includes('orders') && (
@@ -570,7 +575,7 @@ export function CampaignTable({
                     onClick={() => handleHeaderSort('sales')}
                     className="hover:text-slate-800"
                   >
-                    Sales (₹) {sortField === 'sales' && (sortDir === 'asc' ? '↑' : '↓')}
+                    Sales ({currSymbol}) {sortField === 'sales' && (sortDir === 'asc' ? '↑' : '↓')}
                   </button>
                 </th>
               )}
@@ -820,24 +825,24 @@ export function CampaignTable({
                                       className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-mono text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-300 transition-colors cursor-pointer"
                                       title="Click to edit budget"
                                     >
-                                      <span>{money(c.daily_budget)}</span>
+                                      <span>{money(c.daily_budget, rules)}</span>
                                       <Pencil className="w-3 h-3 text-slate-500 shrink-0" />
                                     </span>
                                   }
                                 >
                                   <div className="w-64 p-3 text-xs font-mono space-y-2.5">
                                     <span className="font-bold uppercase tracking-wider text-[11px] text-slate-600 block">
-                                      Daily Budget (₹)
+                                      Daily Budget ({currSymbol})
                                     </span>
                                     <MoneyInput
                                       value={editingBudgetVal}
                                       onChange={(val) => {
-                                        setEditingBudgetVal(val || 100);
+                                        setEditingBudgetVal(val || minBudget);
                                         setEditingBudgetErr(null);
                                       }}
-                                      symbol="₹"
-                                      min={100}
-                                      helperText="Min ₹100.00"
+                                      symbol={currSymbol}
+                                      min={minBudget}
+                                      helperText={`Min ${currSymbol}${minBudget.toFixed(2)}`}
                                     />
                                     {editingBudgetErr && (
                                       <FieldError message={editingBudgetErr} />
@@ -878,7 +883,7 @@ export function CampaignTable({
                                 </Popover>
                               ) : (
                                 <span className="font-medium text-slate-400 tabular-nums">
-                                  {money(c.daily_budget)}
+                                  {money(c.daily_budget, rules)}
                                 </span>
                               )}
                             </div>
@@ -1051,11 +1056,12 @@ export function CampaignTable({
                                   <span className="font-bold text-slate-900">
                                     {money(
                                       calculateMaxEffectiveBid(
-                                        15.0,
+                                        rules?.min_bid ? Math.max(15.0, rules.min_bid) : 15.0,
                                         editingTopPct,
                                         (c.bidding_strategy as BiddingStrategy) || 'DOWN_ONLY',
                                         'TOP_OF_SEARCH'
-                                      )
+                                      ),
+                                      rules
                                     )}
                                   </span>
                                 </div>
@@ -1178,21 +1184,21 @@ export function CampaignTable({
 
                       {visibleColumns.includes('spend') && (
                         <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-spend">
-                          {money(c.spend)}
+                          {money(c.spend, rules)}
                         </td>
                       )}
 
                       {visibleColumns.includes('cpc') && (
-                        <td className="py-2.5 px-3 text-right tabular-nums">{money(c.cpc)}</td>
+                        <td className="py-2.5 px-3 text-right tabular-nums">{money(c.cpc, rules)}</td>
                       )}
 
                       {visibleColumns.includes('orders') && (
-                        <td className="py-2.5 px-3 text-right tabular-nums">{num(c.orders)}</td>
+                        <td className="py-2.5 px-3 text-right tabular-nums">{num(c.orders, rules?.locale)}</td>
                       )}
 
                       {visibleColumns.includes('sales') && (
                         <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-sales">
-                          {money(c.sales)}
+                          {money(c.sales, rules)}
                         </td>
                       )}
 
@@ -1202,7 +1208,7 @@ export function CampaignTable({
                           {c.acos_is_infinite ? (
                             <span
                               className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-red-100 text-red-800 border border-red-300"
-                              title={`${money(c.spend)} spent with 0 sales`}
+                              title={`${money(c.spend, rules)} spent with 0 sales`}
                             >
                               INF
                             </span>
@@ -1286,17 +1292,17 @@ export function CampaignTable({
                                         <td className="py-1 px-2 font-medium text-slate-800">{ag.name}</td>
                                         <td className="py-1 px-2 text-slate-500">{ag.state}</td>
                                         <td className="py-1 px-2 text-right tabular-nums">
-                                          {money(ag.default_bid)}
+                                          {money(ag.default_bid, rules)}
                                         </td>
-                                        <td className="py-1 px-2 text-right tabular-nums">{num(ag.impressions)}</td>
-                                        <td className="py-1 px-2 text-right tabular-nums">{num(ag.clicks)}</td>
+                                        <td className="py-1 px-2 text-right tabular-nums">{num(ag.impressions, rules?.locale)}</td>
+                                        <td className="py-1 px-2 text-right tabular-nums">{num(ag.clicks, rules?.locale)}</td>
                                         <td className="py-1 px-2 text-right tabular-nums font-semibold text-spend">
-                                          {money(ag.spend)}
+                                          {money(ag.spend, rules)}
                                         </td>
                                         <td className="py-1 px-2 text-right tabular-nums font-semibold text-sales">
-                                          {money(ag.sales)}
+                                          {money(ag.sales, rules)}
                                         </td>
-                                        <td className="py-1 px-2 text-right tabular-nums">{num(ag.orders)}</td>
+                                        <td className="py-1 px-2 text-right tabular-nums">{num(ag.orders, rules?.locale)}</td>
                                         <td className="py-1 px-2 text-right tabular-nums">{pct(ag.acos)}</td>
                                         <td className="py-1 px-2 text-right tabular-nums">{ratio(ag.roas)}</td>
                                       </tr>
@@ -1334,28 +1340,28 @@ export function CampaignTable({
                 {visibleColumns.includes('end_date') && <td className="py-2.5 px-3" />}
 
                 {visibleColumns.includes('impressions') && (
-                  <td className="py-2.5 px-3 text-right tabular-nums">{num(totals.impressions)}</td>
+                  <td className="py-2.5 px-3 text-right tabular-nums">{num(totals.impressions, rules?.locale)}</td>
                 )}
                 {visibleColumns.includes('clicks') && (
-                  <td className="py-2.5 px-3 text-right tabular-nums">{num(totals.clicks)}</td>
+                  <td className="py-2.5 px-3 text-right tabular-nums">{num(totals.clicks, rules?.locale)}</td>
                 )}
                 {visibleColumns.includes('ctr') && (
                   <td className="py-2.5 px-3 text-right tabular-nums">{pct(totals.ctr)}</td>
                 )}
                 {visibleColumns.includes('spend') && (
                   <td className="py-2.5 px-3 text-right tabular-nums text-spend">
-                    {money(totals.spend)}
+                    {money(totals.spend, rules)}
                   </td>
                 )}
                 {visibleColumns.includes('cpc') && (
-                  <td className="py-2.5 px-3 text-right tabular-nums">{money(totals.cpc)}</td>
+                  <td className="py-2.5 px-3 text-right tabular-nums">{money(totals.cpc, rules)}</td>
                 )}
                 {visibleColumns.includes('orders') && (
-                  <td className="py-2.5 px-3 text-right tabular-nums">{num(totals.orders)}</td>
+                  <td className="py-2.5 px-3 text-right tabular-nums">{num(totals.orders, rules?.locale)}</td>
                 )}
                 {visibleColumns.includes('sales') && (
                   <td className="py-2.5 px-3 text-right tabular-nums text-sales">
-                    {money(totals.sales)}
+                    {money(totals.sales, rules)}
                   </td>
                 )}
                 {visibleColumns.includes('acos') && (

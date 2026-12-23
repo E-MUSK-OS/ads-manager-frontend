@@ -143,3 +143,7 @@ export function useActiveAccount(): ActiveAccountContextValue {
   }
   return context;
 }
+
+export function useOptionalActiveAccount(): ActiveAccountContextValue | null {
+  return useContext(ActiveAccountContext) ?? null;
+}

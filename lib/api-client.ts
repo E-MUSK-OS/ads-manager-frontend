@@ -351,12 +351,13 @@ export async function getSyncStatus(
 
 export async function syncAdsAccount(
   accountId: number,
-  options?: { force?: boolean; days_back?: number },
+  options?: { force?: boolean; days_back?: number; background?: boolean },
   signal?: AbortSignal
-): Promise<{ ok: boolean; message?: string }> {
+): Promise<{ ok?: boolean; status?: string; sync_status?: string; message?: string }> {
   const query = buildQuery({
     force: options?.force,
     days_back: options?.days_back,
+    background: options?.background,
   });
   return apiClient(`/ads-accounts/${accountId}/sync${query}`, { method: 'POST', signal });
 }
